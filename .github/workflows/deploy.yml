@@ -1,0 +1,40 @@
+# Lægger hjemmesiden op på petermalling.dk (Nordicway webhotel) via FTPS,
+# hver gang der pushes til master – eller manuelt fra fanen "Actions".
+#
+# Kræver tre repository secrets (Settings → Secrets and variables → Actions):
+#   FTP_SERVER    fx ftp.petermalling.dk (se cPanel → FTP-konti → "Konfigurer FTP-klient")
+#   FTP_USERNAME  FTP-brugernavnet fra cPanel
+#   FTP_PASSWORD  FTP-adgangskoden
+#
+# Kun ændrede filer uploades. Filer på serveren, som ikke findes i repoet, bliver IKKE slettet.
+name: Deploy til petermalling.dk
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            CLAUDE.md
+            tictactoe.html

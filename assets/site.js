@@ -1,7 +1,7 @@
 /* ==========================================================================
    petermalling.dk – fælles JavaScript
    1. KONFIGURATION (bookinglinks, kontakt, ventetid) – ret kun her
-   2. Booking-komponent: <a data-booking="clinic|online|intro">
+   2. Booking-komponent: <a data-booking="clinic|online|phone|all">
    3. Analytics-events (klar til GA4/GTM, Plausible m.fl. – intet installeret)
    4. Navigation, mobil "Book tid"-knap og valg mellem Gl. Holte / online
    ========================================================================== */
@@ -11,7 +11,7 @@
   /* ------------------------------------------------------------------
      1. KONFIGURATION
      Alle booking-URL'er findes KUN her. Siderne refererer til dem via
-     data-booking="clinic" / "online" / "intro" / "all".
+     data-booking="clinic" / "online" / "phone" / "all".
      Service-ID'erne er de offentlige ydelser i Terapeut Booking
      (system.easypractice.net/book/petermalling).
      ------------------------------------------------------------------ */
@@ -37,12 +37,6 @@
         bookingUrl: BOOKING_BASE + '?service=179650', // Psykologsamtale over telefon, 50 min
         event: 'click_book_online'
       },
-      intro: {
-        location: 'Online',
-        label: 'Book en kort gratis afklaringssamtale',
-        bookingUrl: BOOKING_BASE + '?service=256250', // Introsamtale over video, 15 min, gratis
-        event: 'click_free_intro'
-      },
       all: {
         location: 'Alle',
         label: 'Se alle ydelser',
@@ -65,8 +59,9 @@
      Sender events til det analytics-system, der eventuelt bliver
      installeret senere (GTM/GA4 dataLayer, gtag, Plausible, Umami),
      og udsender altid et DOM-event "pm:track".
-     Eventnavne: click_book_clinic, click_book_online, click_free_intro,
-     click_phone, click_email (+ click_book_all, open_book_chooser).
+     Eventnavne: click_book_clinic, click_book_online, click_phone,
+     click_email, click_contact, submit_contact_form
+     (+ click_book_all, open_book_chooser).
      ------------------------------------------------------------------ */
   function track(name, params) {
     params = params || {};
@@ -147,7 +142,7 @@
           '<a class="btn btn--primary" data-booking="clinic" data-cta="chooser">Gl. Holte<span class="btn-meta">Klinik på Egebækgård, Nærum</span></a>' +
           '<a class="btn btn--primary" data-booking="online" data-cta="chooser">Online<span class="btn-meta">Videosamtale, hvor du er</span></a>' +
         '</div>' +
-        '<p class="intro-link">Er du i tvivl? <a data-booking="intro" data-cta="chooser">Book en kort gratis afklaringssamtale</a></p>' +
+        '<p class="help-link">Har du spørgsmål først? <a href="/kontakt/" data-track="click_contact" data-cta="chooser">Skriv til mig</a></p>' +
       '</div>';
     document.body.appendChild(dialog);
     dialog.querySelectorAll('[data-booking]').forEach(applyBooking);
@@ -193,6 +188,61 @@
     var p = window.scrollY > 320;
     if (p !== pastTop) { pastTop = p; updateSticky(); }
   }, { passive: true });
+
+  /* ------------------------------------------------------------------
+     4c. KONTAKTFORMULAR
+     Sendes til /kontakt.php (PHP på webhotellet), som mailer til
+     info@petermalling.dk. Uden JavaScript poster formularen helt normalt.
+     ------------------------------------------------------------------ */
+  var MSG = {
+    navn: 'Skriv dit navn.',
+    email: 'Skriv en gyldig e-mailadresse, så jeg kan svare dig.',
+    besked: 'Skriv en kort besked.',
+    samtykke: 'Sæt kryds for at give samtykke, før du sender.'
+  };
+  function validate(form) {
+    var first = null;
+    ['navn', 'email', 'besked', 'samtykke'].forEach(function (name) {
+      var el = form.elements[name];
+      if (!el) return;
+      var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && (name !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok && !first) first = { el: el, msg: MSG[name] };
+    });
+    return first;
+  }
+  document.querySelectorAll('[data-contact-form]').forEach(function (form) {
+    var status = form.querySelector('.form-status');
+    var btn = form.querySelector('button[type="submit"]');
+    function show(text, kind) {
+      status.textContent = text;
+      status.className = 'form-status' + (kind ? ' is-' + kind : '');
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = validate(form);
+      if (err) { show(err.msg, 'error'); err.el.focus(); return; }
+      if (!window.fetch || !window.FormData) { form.submit(); return; }
+      btn.disabled = true;
+      show('Sender …');
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (res) { return res.json().catch(function () { return { ok: false }; }); })
+        .then(function (data) {
+          if (data && data.ok) {
+            form.reset();
+            form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+            show(data.message || 'Tak for din besked. Jeg vender tilbage hurtigst muligt.', 'ok');
+            track('submit_contact_form', { cta_location: form.getAttribute('data-cta') || '' });
+          } else {
+            show((data && data.message) || 'Beskeden kunne ikke sendes. Prøv igen, eller ring/send en SMS på 42 44 44 50.', 'error');
+          }
+        })
+        .catch(function () {
+          show('Beskeden kunne ikke sendes. Prøv igen, eller ring/send en SMS på 42 44 44 50.', 'error');
+        })
+        .then(function () { btn.disabled = false; });
+    });
+  });
 
   /* ------------------------------------------------------------------
      5. Tidio-chat – indlæses først ved brugerinteraktion

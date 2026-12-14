@@ -1,0 +1,82 @@
+{
+  "_note": "ALLE booking-links, priser og praktiske oplysninger ligger her. Ret her og kør: python3 build.py  (felter med tom streng \"\" vises ikke på siden).",
+  "site": {
+    "url": "https://petermalling.dk",
+    "name": "Peter Malling",
+    "title": "Autoriseret psykolog",
+    "email": "peter@petermalling.dk",
+    "phone": "",
+    "cvr": "30753100",
+    "authId": "0GY1Q",
+    "street": "Egebækvej 98, bygning J",
+    "area": "Gl. Holte",
+    "postalCode": "2850",
+    "city": "Nærum",
+    "venue": "Egebækgård",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Egeb%C3%A6kvej+98%2C+2850+N%C3%A6rum",
+    "areaServed": [
+      "Gl. Holte",
+      "Nærum",
+      "Holte",
+      "Trørød",
+      "Vedbæk",
+      "Søllerød",
+      "Lyngby",
+      "Rudersdal",
+      "Danmark"
+    ],
+    "nearbyText": "Nærum, Holte, Trørød, Vedbæk, Søllerød og Lyngby",
+    "geo": {
+      "lat": "55.8275",
+      "lon": "12.535"
+    }
+  },
+  "booking": {
+    "clinic": {
+      "url": "https://system.easypractice.net/book/petermalling?service=179648",
+      "label": "Book tid i Gl. Holte",
+      "event": "click_book_clinic"
+    },
+    "online": {
+      "url": "https://system.easypractice.net/book/petermalling?service=179649",
+      "label": "Book online",
+      "event": "click_book_online"
+    },
+    "intro": {
+      "url": "/kontakt/?emne=afklaring#besked",
+      "label": "Kontakt mig om en gratis forsamtale",
+      "event": "click_free_intro"
+    }
+  },
+  "session": {
+    "price": "1.200 kr.",
+    "priceNumber": "1200",
+    "minutes": "50",
+    "cancellation": "Afbud senest kl. 12 dagen før. Ved senere afbud betales fuld pris.",
+    "payment": "MobilePay",
+    "referral": "Det er ikke muligt at bruge lægehenvisning hos mig.",
+    "waitingTime": "Tid inden for en uge"
+  },
+  "intro": {
+    "minutes": "15"
+  },
+  "clinic": {
+    "floor": "Samtalerummet ligger i stueplan i bygning J.",
+    "driving": "Der er to indkørsler med få meters afstand. Kør ind ad den til venstre, hvor der står et stort blåt skilt med \"Max 15 km\".",
+    "parking": "Gratis parkering foran og til venstre for bygning J.",
+    "transport": "Bus 193 (Lyngby St. – Vedbæk St.): Stå af ved Malmbergsvej (Egebækvej), lige ved Egebækgård. Bus 150S og 15E stopper ved Gl. Holte, Øverødvej (Helsingørmotorvejen), ca. 20 minutters gang (1,4 km).",
+    "transportShort": "Bus 193 stopper ved Malmbergsvej (Egebækvej), lige ved Egebækgård.",
+    "entrance": "Gå ind i venstre side af bygning J (der står J1), og tag plads i venteområdet. Jeg henter dig.",
+    "departuresUrl": "https://www.rejseplan.dk/bin/stboard.exe/mn?L=vs_rp4&boardType=dep&input=4975&ml=m&productsFilter=1111111111111111&selectDate=today&start=yes&time=now",
+    "journeyPlannerUrl": "https://www.rejseplan.dk/"
+  },
+  "online": {
+    "platform": "Vi mødes på Whereby, som virker direkte i browseren – du skal ikke installere noget."
+  },
+  "contact": {
+    "to": "info@petermalling.dk",
+    "from": "info@petermalling.dk",
+    "responseTime": "inden for én hverdag"
+  },
+  "mapEmbedUrl": "https://www.google.com/maps?q=Egeb%C3%A6kvej+98,+2850+N%C3%A6rum&output=embed"
+}

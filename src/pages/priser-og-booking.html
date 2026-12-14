@@ -1,0 +1,93 @@
+<!--meta {
+  "title": "Priser & booking – online psykolog og psykolog i Gl. Holte | Peter Malling",
+  "description": "En psykologsamtale hos Peter Malling varer 50 minutter og koster 1.200 kr. – online eller på Egebækgård i Gl. Holte. Læs om tilskud og afbud, og book selv en tid."
+} -->
+
+<section class="page-hero">
+  <div class="wrap single">
+    <div>
+      <span class="eyebrow">Priser &amp; booking</span>
+      <h1>Pris, praktisk information og booking</h1>
+      <p class="lead">Samme pris og samme længde, uanset om vi mødes online eller i samtalerummet på Egebækgård.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="pris-title">
+  <div class="wrap">
+    <h2 id="pris-title" class="visually-hidden">Pris og vilkår</h2>
+    <div class="price-panel">
+      <div>
+        <p class="price-big">{{session.price}} <small>pr. samtale</small></p>
+        <ul class="price-facts" style="margin-top:1.8rem">
+          <li><span class="k">Varighed</span><span class="v">{{session.minutes}} minutter</span></li>
+          <li><span class="k">Hvor</span><span class="v">Online på video eller i samtalerummet på {{site.venue}} i Gl. Holte. Samme pris.</span></li>
+          {{if session.payment}}<li><span class="k">Betaling</span><span class="v">{{session.payment}}</span></li>{{/if}}
+          <li><span class="k">Afbud</span><span class="v">{{session.cancellation}}</span></li>
+          {{if session.referral}}<li><span class="k">Lægehenvisning</span><span class="v">{{session.referral}}</span></li>{{/if}}
+          {{if session.waitingTime}}<li><span class="k">Ventetid</span><span class="v">{{session.waitingTime}}</span></li>{{/if}}
+        </ul>
+      </div>
+      <div class="price-cta" id="book-tid">
+        <h3>Book en samtale</h3>
+        <p>Vælg, hvor du vil mødes. Du vælger selv tidspunkt i bookingkalenderen.</p>
+        <div class="btn-row">
+          {{cta:online}}
+          {{cta:clinic::light}}
+        </div>
+        <p class="small-note" style="margin-top:1rem">{{site.venue}}, {{site.street}}, {{site.postalCode}} {{site.city}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light" aria-labelledby="tilskud">
+  <div class="wrap">
+    <span class="section-label">Tilskud</span>
+    <h2 id="tilskud">Hvem betaler?</h2>
+    <p class="lead">Mange betaler mindre i praksis, fordi en sundhedsforsikring, pensionskasse eller Sygeforsikringen Danmark dækker en del – eller det hele.</p>
+    <div class="fin-cards">
+      <div class="fin-card">
+        <h3>Du betaler selv</h3>
+        <p>Ingen venteliste på godkendelse, ingen tredjeparter. Den korteste og mest fleksible vej til at komme i gang.</p>
+      </div>
+      <div class="fin-card">
+        <h3>Sygeforsikringen Danmark</h3>
+        <p>Sygeforsikringen Danmark giver et tilskud på 300 kr. per session. Du søger tilskuddet efterfølgende direkte hos Sygeforsikringen.</p>
+      </div>
+      <div class="fin-card">
+        <h3>Forsikring</h3>
+        <p>Jeg samarbejder med forskellige forsikringsselskaber. Hør din arbejdsgiver eller tjek din sundhedsforsikring – du kan have ret til dækning af hele eller dele af udgiften.</p>
+      </div>
+    </div>
+    <div class="logos-row">
+      <span>Samarbejder med</span>
+      <img src="/assets/img/sygeforsikringen-danmark.webp" width="275" height="96" loading="lazy" alt="Sygeforsikringen Danmark">
+      <img src="/assets/img/tryg.webp" width="224" height="96" loading="lazy" alt="Tryg forsikring">
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="vilkaar">
+  <div class="wrap-narrow prose">
+    <h2 id="vilkaar">Vilkår</h2>
+    <h3>Tavshedspligt</h3>
+    <p>Som autoriseret psykolog har jeg tavshedspligt. Autorisations-ID: {{site.authId}} (Styrelsen for Patientsikkerhed).</p>
+    <h3>Kontakt</h3>
+    <p>Har du spørgsmål, før du booker, kan du skrive til {{email_link}}{{if site.phone}} eller sende en sms til {{phone_link}}{{/if}}.</p>
+    <h3>Persondata</h3>
+    <p>Læs, hvordan jeg behandler dine oplysninger, i min <a class="text-link" href="/privatlivspolitik/">privatlivspolitik</a>.</p>
+  </div>
+</section>
+
+<section class="section bg-accent on-dark" id="afklaring" aria-labelledby="afklaring-title">
+  <div class="wrap-narrow">
+    <span class="section-label">I tvivl?</span>
+    <h2 id="afklaring-title">Gratis forsamtale</h2>
+    <p>Kontakt mig for en {{intro.minutes}} minutters telefonsamtale, hvor vi kan tage et første kig på din situation og drøfte, hvordan vi kan arbejde sammen.</p>
+    <p>Skriv kort, hvad det drejer sig om, og hvornår jeg kan ringe til dig. Så vender jeg tilbage{{if contact.responseTime}} {{contact.responseTime}}{{/if}}. Ingen forpligtelse.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{booking.intro.url}}" data-event="click_free_intro">Kontakt mig</a>
+    </div>
+  </div>
+</section>

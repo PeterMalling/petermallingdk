@@ -1,6 +1,5 @@
 {
   "_note": "ALLE booking-links, priser og praktiske oplysninger ligger her. Ret her og kør: python3 build.py  (felter med tom streng \"\" vises ikke på siden).",
-
   "site": {
     "url": "https://petermalling.dk",
     "name": "Peter Malling",
@@ -15,9 +14,16 @@
     "city": "Nærum",
     "venue": "Egebækgård",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Egeb%C3%A6kvej+98%2C+2850+N%C3%A6rum",
-    "areaServed": ["Gl. Holte", "Nærum", "Holte", "Vedbæk", "Lyngby", "Danmark"]
+    "areaServed": [
+      "Gl. Holte",
+      "Nærum",
+      "Holte",
+      "Vedbæk",
+      "Lyngby",
+      "Danmark"
+    ],
+    "phoneNote": "kun sms"
   },
-
   "booking": {
     "clinic": {
       "url": "https://system.easypractice.net/book/petermalling?service=179648",
@@ -35,28 +41,25 @@
       "event": "click_free_intro"
     }
   },
-
   "session": {
     "price": "1.200 kr.",
     "priceNumber": "1200",
     "minutes": "50",
     "cancellation": "Afbud senest kl. 12 dagen før. Ved senere afbud betales fuld pris.",
-    "payment": "",
-    "referral": "",
-    "waitingTime": ""
+    "payment": "MobilePay",
+    "referral": "Det er ikke muligt at bruge lægehenvisning hos mig.",
+    "waitingTime": "Tid inden for en uge"
   },
-
   "intro": {
     "minutes": "15–20"
   },
-
   "clinic": {
-    "parking": "",
-    "transport": "",
-    "entrance": ""
+    "parking": "Gratis parkering ved bygningen.",
+    "transport": "Bus 150S stopper tæt ved Egebækgård, og Nærum Station ligger ca. 10 minutters gang væk. Se aktuelle afgange på Rejseplanen.",
+    "transportShort": "Bus 150S og Nærum Station i nærheden.",
+    "entrance": "Kør eller gå ind ad den store, hvide port. Klinikken ligger i bygning J."
   },
-
   "online": {
-    "platform": ""
+    "platform": "Vi mødes på Whereby, som virker direkte i browseren – du skal ikke installere noget."
   }
 }

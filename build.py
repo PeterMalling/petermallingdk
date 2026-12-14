@@ -23,7 +23,7 @@ SRC = ROOT / "src"
 DIST = ROOT / "dist"
 CFG = json.loads((SRC / "config.json").read_text(encoding="utf-8"))
 
-# slug -> (fil, nav-label). Rækkefølgen er hovednavigationen.
+# slug -> (fil, nav-label). Sider med nav-label None vises ikke i hovedmenuen.
 PAGES = [
     ("", "index.html", "Forside"),
     ("det-hjaelper-jeg-med/", "det-hjaelper-jeg-med.html", "Det hjælper jeg med"),
@@ -31,6 +31,7 @@ PAGES = [
     ("priser-og-booking/", "priser-og-booking.html", "Priser & booking"),
     ("klinik-gl-holte/", "klinik-gl-holte.html", "Klinik i Gl. Holte"),
     ("online-psykolog/", "online-psykolog.html", "Online psykolog"),
+    ("privatlivspolitik/", "privatlivspolitik.html", None),
 ]
 
 
@@ -62,13 +63,16 @@ def email_link():
 
 
 def phone_link():
+    """Telefonnummeret modtager kun sms, så linket åbner en sms (ikke et opkald)."""
     p = CFG["site"]["phone"]
     if not p:
         return ""
     tel = re.sub(r"[^\d+]", "", p)
     if not tel.startswith("+"):
         tel = "+45" + tel
-    return f'<a href="tel:{esc(tel)}" data-event="click_phone">{esc(p)}</a>'
+    note = CFG["site"].get("phoneNote", "")
+    note_html = f' <span class="phone-note">({esc(note)})</span>' if note else ""
+    return f'<a href="sms:{esc(tel)}" data-event="click_phone">{esc(p)}</a>{note_html}'
 
 
 def render(text):
@@ -136,8 +140,7 @@ def jsonld(page_url, page_title, page_desc):
              "url": CFG["booking"]["online"]["url"]},
         ],
     }
-    if s.get("phone"):
-        biz["telephone"] = s["phone"]
+    # Telefonen modtager kun sms, så nummeret lægges ikke i structured data (Google viser det som "Ring").
     person = {
         "@type": "Person",
         "@id": base + "/#peter",
@@ -180,6 +183,8 @@ def build():
         url = f"{base}/{slug}"
         nav = []
         for s2, _, label in PAGES:
+            if label is None:
+                continue
             cur = ' aria-current="page"' if s2 == slug else ""
             nav.append(f'<li><a href="/{s2}"{cur}>{esc(label)}</a></li>')
         out = layout

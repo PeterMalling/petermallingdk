@@ -1,6 +1,6 @@
 # petermalling.dk
 
-Kildekoden til petermalling.dk. Ændringer laves i `src/`, og siden bygges og uploades automatisk, når de lander på `main`.
+Kildekoden til petermalling.dk. Ændringer laves i `src/`, og siden bygges og uploades automatisk, når de lander på `master`.
 
 ## Sådan ændrer du siden
 1. Åbn Claude Code (claude.ai/code eller Code-fanen i Claude-appen) og vælg repoet `PeterMalling/petermallingdk`.
@@ -15,7 +15,7 @@ Kildekoden til petermalling.dk. Ændringer laves i `src/`, og siden bygges og up
    - `FTP_USERNAME` – fx `deploy@petermalling.dk`
    - `FTP_PASSWORD` – kodeordet til FTP-kontoen
 3. Tag en backup af den nuværende `index.html` i cPanel.
-4. Merge pull requesten med den nye hjemmeside til `main`. Fanen **Actions** viser, om uploaden lykkedes.
+4. Merge pull requesten med den nye hjemmeside til `master`. Fanen **Actions** viser, om uploaden lykkedes.
 
 Uploaden sletter kun filer, den selv har lagt op. Andre filer i mappen (fx `.htaccess`) røres ikke.
 

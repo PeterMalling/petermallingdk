@@ -22,6 +22,6 @@ Skabelonsyntaks: `{{site.email}}`, `{{cta:clinic}}`, `{{cta:online:Egen tekst}}`
 - Billeder: komprimér til webp (max ca. 1200 px bredt) og angiv width/height.
 
 ## Udgivelse
-- `main` er det, der ligger live. Et push til `main` bygger siden og uploader `dist/` til cPanel automatisk (`.github/workflows/deploy.yml`).
+- `master` er det, der ligger live. Et push til `master` bygger siden og uploader `dist/` til cPanel automatisk (`.github/workflows/deploy.yml`).
 - Arbejd derfor på en branch og lav en pull request. Peter godkender (merger), og så går det live efter et minuts tid.
 - Skriv commit-beskeder på dansk, så Peter kan følge med.

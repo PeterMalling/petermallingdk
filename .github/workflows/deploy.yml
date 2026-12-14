@@ -1,9 +1,9 @@
 name: Byg og udgiv petermalling.dk
 
-# Kører når der kommer nye ændringer på main – eller manuelt fra fanen "Actions".
+# Kører når der kommer nye ændringer på master – eller manuelt fra fanen "Actions".
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 concurrency:

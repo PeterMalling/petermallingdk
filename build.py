@@ -31,6 +31,8 @@ PAGES = [
     ("priser-og-booking/", "priser-og-booking.html", "Priser & booking"),
     ("klinik-gl-holte/", "klinik-gl-holte.html", "Klinik i Gl. Holte"),
     ("online-psykolog/", "online-psykolog.html", "Online psykolog"),
+    ("kontakt/", "kontakt.html", "Kontakt"),
+    ("kontakt/tak/", "kontakt-tak.html", None),
     ("privatlivspolitik/", "privatlivspolitik.html", None),
 ]
 
@@ -47,7 +49,8 @@ def esc(v):
 
 def cta(kind, label=None, variant="primary"):
     b = CFG["booking"][kind]
-    return (f'<a class="btn btn-{esc(variant)}" href="{esc(b["url"])}" '
+    cls = "text-link" if variant == "link" else f"btn btn-{esc(variant)}"
+    return (f'<a class="{cls}" href="{esc(b["url"])}" '
             f'data-event="{esc(b["event"])}" data-location="{esc(kind)}">{esc(label or b["label"])}</a>')
 
 
@@ -195,13 +198,21 @@ def build():
         out = out.replace("%%PRELOAD%%", meta.get("preload", ""))
         out = out.replace("%%JSONLD%%", jsonld(url, meta["title"], meta["description"]))
         out = out.replace("%%BODYCLASS%%", esc(meta.get("bodyClass", "")))
+        robots = meta.get("robots", "")
+        out = out.replace("%%ROBOTS%%", f'<meta name="robots" content="{esc(robots)}">' if robots else "")
         out = out.replace("%%CONTENT%%", body)
         out = render(out)
         dest = DIST / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out, encoding="utf-8")
-        urls.append(url)
+        if not meta.get("robots"):
+            urls.append(url)
         print("skrev", dest.relative_to(ROOT))
+    # Kontaktformularens PHP-script (adresser fra config.json)
+    php = (SRC / "php" / "kontakt.php").read_text(encoding="utf-8")
+    php = php.replace("%%TO%%", CFG["contact"]["to"]).replace("%%FROM%%", CFG["contact"]["from"])
+    (DIST / "kontakt.php").write_text(php, encoding="utf-8")
+    print("skrev kontakt.php")
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc></url>" for u in urls]

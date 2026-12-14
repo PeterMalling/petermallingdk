@@ -96,6 +96,45 @@
     }
   }
 
+  /* ---------- Kontaktformular ---------- */
+  var form = document.querySelector('[data-contact-form]');
+  if (form) {
+    var params = new URLSearchParams(location.search);
+    var emne = params.get('emne');
+    var sel = form.querySelector('#emne');
+    if (emne && sel && sel.querySelector('option[value="' + emne + '"]')) sel.value = emne;
+    var t = form.querySelector('input[name="t"]');
+    if (t) t.value = String(Date.now());
+    var fejl = params.get('fejl');
+    if (fejl) {
+      var msgs = { mangler: 'Udfyld venligst navn og besked.', email: 'Tjek venligst din e-mailadresse.',
+                   send: 'Beskeden kunne ikke sendes. Prøv igen, eller skriv direkte til peter@petermalling.dk.' };
+      var box = document.createElement('p');
+      box.className = 'form-error'; box.setAttribute('role', 'alert');
+      box.textContent = msgs[fejl] || msgs.send;
+      form.insertBefore(box, form.firstChild);
+    }
+    form.addEventListener('submit', function () {
+      track('submit_contact', { topic: sel ? sel.value : '', page: location.pathname });
+    });
+  }
+
+  /* ---------- Google-kort: hentes først når man klikker (ingen cookies før) ---------- */
+  document.querySelectorAll('.map-embed').forEach(function (box) {
+    var btn = box.querySelector('.map-load');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = box.getAttribute('data-map-src');
+      f.title = 'Kort over Egebækgård, Egebækvej 98, 2850 Nærum';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      box.innerHTML = '';
+      box.appendChild(f);
+      track('open_map', { page: location.pathname });
+    });
+  });
+
   /* ---------- Tidio-chat: indlæses først efter siden er vist, så den ikke koster loading-tid ---------- */
   function loadTidio() {
     if (window.__tidioLoaded) return;

@@ -6,6 +6,7 @@
 <title>%%TITLE%%</title>
 <meta name="description" content="%%DESC%%">
 <link rel="canonical" href="%%CANONICAL%%">
+%%ROBOTS%%
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
 <meta property="og:title" content="%%TITLE%%">
@@ -52,7 +53,7 @@
     </div>
     <div>
       <p class="footer-heading">Kontakt</p>
-      <p>{{email_link}}{{if site.phone}}<br>Sms: {{phone_link}}{{/if}}</p>
+      <p>{{email_link}}<br><a href="/kontakt/">Skriv en besked</a></p>
       <p>CVR {{site.cvr}}</p>
     </div>
     <nav aria-label="Sidefod">

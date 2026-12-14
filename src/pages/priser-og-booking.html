@@ -87,10 +87,9 @@
   <div class="wrap-narrow">
     <span class="section-label">I tvivl?</span>
     <h2 id="afklaring-title">Kort, gratis afklaringssamtale</h2>
-    <p>Er du i tvivl om, hvorvidt jeg er den rette psykolog for dig, kan du booke en kort, gratis afklaringssamtale på {{intro.minutes}} minutter på video eller telefon. Du fortæller kort, hvad det drejer sig om, og jeg fortæller, om og hvordan jeg kan hjælpe. Ingen forpligtelse.</p>
-    <div class="intro-box">
-      <iframe src="{{booking.intro.url}}" title="Book gratis afklaringssamtale" loading="lazy"></iframe>
+    <p>Er du i tvivl om, hvorvidt jeg er den rette psykolog for dig, kan du skrive til mig om en kort, gratis afklaringssamtale på {{intro.minutes}} minutter på video. Fortæl kort, hvad det drejer sig om, så vender jeg tilbage med et forslag til tidspunkt{{if contact.responseTime}} – {{contact.responseTime}}{{/if}}. Ingen forpligtelse.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{booking.intro.url}}" data-event="click_free_intro">Skriv til mig</a>
     </div>
-    <p class="small-note" style="margin-top:1rem">Vises kalenderen ikke? {{intro_link:Åbn bookingen i stedet}}</p>
   </div>
 </section>

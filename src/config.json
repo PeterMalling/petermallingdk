@@ -21,8 +21,7 @@
       "Vedbæk",
       "Lyngby",
       "Danmark"
-    ],
-    "phoneNote": "kun sms"
+    ]
   },
   "booking": {
     "clinic": {
@@ -36,8 +35,8 @@
       "event": "click_book_online"
     },
     "intro": {
-      "url": "https://system.easypractice.net/book/petermalling?service=256250",
-      "label": "Book en kort gratis afklaringssamtale",
+      "url": "/kontakt/?emne=afklaring#besked",
+      "label": "Skriv til mig om en kort gratis afklaringssamtale",
       "event": "click_free_intro"
     }
   },
@@ -55,11 +54,17 @@
   },
   "clinic": {
     "parking": "Gratis parkering ved bygningen.",
-    "transport": "Bus 150S stopper tæt ved Egebækgård, og Nærum Station ligger ca. 10 minutters gang væk. Se aktuelle afgange på Rejseplanen.",
-    "transportShort": "Bus 150S og Nærum Station i nærheden.",
+    "transport": "Bus 193 kører ad Egebækvej og stopper lige ved Egebækgård. Bus 150S stopper ved Nærum St. (Helsingørmotorvejen), ca. 10 minutters gang væk. Se aktuelle afgange på Rejseplanen.",
+    "transportShort": "Bus 193 stopper lige ved Egebækgård.",
     "entrance": "Kør eller gå ind ad den store, hvide port. Klinikken ligger i bygning J."
   },
   "online": {
     "platform": "Vi mødes på Whereby, som virker direkte i browseren – du skal ikke installere noget."
-  }
+  },
+  "contact": {
+    "to": "peter@petermalling.dk",
+    "from": "kontakt@petermalling.dk",
+    "responseTime": ""
+  },
+  "mapEmbedUrl": "https://www.google.com/maps?q=Egeb%C3%A6kvej+98,+2850+N%C3%A6rum&output=embed"
 }

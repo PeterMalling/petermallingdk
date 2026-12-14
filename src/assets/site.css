@@ -6,13 +6,13 @@
    Kun sans serif (Manrope). Tekstfarver er gjort mørkere for bedre kontrast. */
 
 :root {
-  --ink: #1a1a18;
+  --ink: #15181f;
   --warm: #f5f0e8;
   --stone: #9a8f80;
   --text: #4f483f;          /* brødtekst på lys baggrund (kontrast ~8:1) */
   --muted: #6b6257;         /* sekundær tekst (kontrast ~5.5:1) */
-  --accent: #2d3b2e;
-  --accent-2: #3b4d3c;
+  --accent: #1b2a44;   /* mørkeblå (som klinikken og visitkortene) */
+  --accent-2: #2a3d5f;
   --gold: #b8996a;
   --gold-dark: #82653a;     /* guld til små tekster på lys baggrund */
   --light-stone: #e8e0d4;
@@ -131,7 +131,7 @@ strong { font-weight: 500; color: var(--ink); }
 .wrap { max-width: 1200px; margin: 0 auto; }
 .wrap-narrow { max-width: 780px; margin: 0 auto; }
 .bg-light { background: var(--light-stone); }
-.bg-dark { background: var(--ink); }
+.bg-dark { background: #121b2c; }
 .bg-accent { background: var(--accent); }
 .on-dark h2, .on-dark h3, .on-dark strong { color: var(--warm); }
 .on-dark p, .on-dark li { color: rgba(245,240,232,.8); }
@@ -153,9 +153,9 @@ strong { font-weight: 500; color: var(--ink); }
 .hero-media { position: absolute; inset: 0; }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 .hero::after { content: ''; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(20,20,18,.72) 0%, rgba(20,20,18,.5) 50%, rgba(20,20,18,.08) 85%),
-              linear-gradient(to top, rgba(20,20,18,.7) 0%, rgba(20,20,18,0) 60%); }
-@media (max-width: 700px) { .hero::after { background: linear-gradient(to top, rgba(20,20,18,.9) 0%, rgba(20,20,18,.72) 55%, rgba(20,20,18,.45) 100%); } }
+  background: linear-gradient(90deg, rgba(14,20,33,.72) 0%, rgba(14,20,33,.5) 50%, rgba(14,20,33,.08) 85%),
+              linear-gradient(to top, rgba(14,20,33,.7) 0%, rgba(14,20,33,0) 60%); }
+@media (max-width: 700px) { .hero::after { background: linear-gradient(to top, rgba(14,20,33,.9) 0%, rgba(14,20,33,.72) 55%, rgba(14,20,33,.45) 100%); } }
 .hero-content { position: relative; z-index: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 8rem 2.5rem 4.5rem; }
 .hero-content > * { max-width: 760px; }
 .hero .eyebrow { color: var(--gold); }
@@ -297,7 +297,7 @@ strong { font-weight: 500; color: var(--ink); }
 @media (max-width: 600px) { .intro-box { padding: 1rem; } }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--ink); padding: 3.5rem 2.5rem 3rem; }
+.site-footer { background: #0f1625; padding: 3.5rem 2.5rem 3rem; }
 .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
 .site-footer p, .site-footer li { color: rgba(245,240,232,.7); font-size: .92rem; line-height: 1.7; }
 .site-footer p + p { margin-top: .6rem; }
@@ -322,7 +322,7 @@ strong { font-weight: 500; color: var(--ink); }
 }
 .chooser[hidden] { display: none; }
 .chooser { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-.chooser-backdrop { position: absolute; inset: 0; background: rgba(20,20,18,.55); }
+.chooser-backdrop { position: absolute; inset: 0; background: rgba(14,20,33,.55); }
 .chooser-panel { position: relative; background: var(--warm); border-radius: 6px; width: 100%; max-width: 460px; padding: 2rem 1.6rem 1.4rem; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
 .chooser-title { font-family: var(--serif); font-size: 1.9rem; color: var(--ink); line-height: 1.2; margin-bottom: 1.2rem; }
 .chooser-options { display: grid; gap: .8rem; }
@@ -371,9 +371,9 @@ strong { font-weight: 500; color: var(--ink); }
 .hero .btn-light:hover, .on-dark .btn-light:hover { background: var(--warm); color: var(--ink); border-color: var(--warm); }
 
 /* ---------- Videoramme (illustrerer kamera i øjenhøjde) ---------- */
-.video-frame { position: relative; background: #1f2420; border-radius: 14px; padding: 26px 14px 14px; box-shadow: 0 18px 40px rgba(26,26,24,.18); max-width: 520px; width: 100%; justify-self: center; }
-.video-cam { position: absolute; top: 9px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #0c0e0c; box-shadow: 0 0 0 2px #3a413b, 0 0 0 5px rgba(184,153,106,.35); }
-.video-screen { border-radius: 6px; overflow: hidden; aspect-ratio: 4/3; background: #2d3b2e; }
+.video-frame { position: relative; background: #161e2e; border-radius: 14px; padding: 26px 14px 14px; box-shadow: 0 18px 40px rgba(26,26,24,.18); max-width: 520px; width: 100%; justify-self: center; }
+.video-cam { position: absolute; top: 9px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #080b12; box-shadow: 0 0 0 2px #2f3a4f, 0 0 0 5px rgba(184,153,106,.35); }
+.video-screen { border-radius: 6px; overflow: hidden; aspect-ratio: 4/3; background: #1b2a44; }
 .video-screen img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 
 /* =========================================================

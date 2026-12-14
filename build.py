@@ -121,7 +121,7 @@ def jsonld(page_url, page_title, page_desc):
         "description": "Autoriseret psykolog med samtaler for voksne online på video og i klinik på Egebækgård i Gl. Holte.",
         "url": base + "/",
         "email": s["email"],
-        "image": base + "/assets/img/egebaekgaard-1200.webp",
+        "image": base + "/assets/img/klinikbygning-1200.webp",
         "logo": base + "/assets/img/peter-portraet.jpg",
         "address": {
             "@type": "PostalAddress",

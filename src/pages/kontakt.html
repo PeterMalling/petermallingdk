@@ -64,7 +64,7 @@
       <ul class="check-list">
         {{if clinic.floor}}<li>{{clinic.floor}}</li>{{/if}}
         {{if clinic.driving}}<li>{{clinic.driving}} {{clinic.parking}}</li>{{/if}}
-        {{if clinic.transport}}<li>{{clinic.transport}}</li>{{/if}}
+        {{if clinic.transport}}<li>{{clinic.transport}}<br><a class="text-link" href="{{clinic.departuresUrl}}" rel="noopener">Næste afgange fra Malmbergsvej (Egebækvej)</a> · <a class="text-link" href="{{clinic.journeyPlannerUrl}}" rel="noopener">Planlæg turen på Rejseplanen</a></li>{{/if}}
         {{if clinic.entrance}}<li>{{clinic.entrance}}</li>{{/if}}
       </ul>
       <p class="small-note">E-mail: {{email_link}}<br>CVR {{site.cvr}}</p>

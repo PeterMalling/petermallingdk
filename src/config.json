@@ -56,9 +56,11 @@
     "floor": "Klinikken ligger i stueplan i bygning J.",
     "driving": "Der er to indkørsler med få meters afstand. Kør ind ad den til venstre, hvor der står et stort blåt skilt med \"Max 15 km\".",
     "parking": "Gratis parkering foran og til venstre for bygning J.",
-    "transport": "Bus 193 (Lyngby St. – Vedbæk St.) kører ad Egebækvej og stopper lige ved Egebækgård. Bus 150S og 15E stopper ved Gl. Holte, Øverødvej (Helsingørmotorvejen), ca. 18 minutters gang (1,4 km). Se aktuelle afgange på Rejseplanen.",
-    "transportShort": "Bus 193 stopper lige ved Egebækgård.",
-    "entrance": "Gå ind i venstre side af bygning J (der står J1), og tag plads i venteområdet. Jeg henter dig."
+    "transport": "Bus 193 (Lyngby St. – Vedbæk St.): Stå af ved Malmbergsvej (Egebækvej), lige ved Egebækgård. Bus 150S og 15E stopper ved Gl. Holte, Øverødvej (Helsingørmotorvejen), ca. 20 minutters gang (1,4 km).",
+    "transportShort": "Bus 193 stopper ved Malmbergsvej (Egebækvej), lige ved Egebækgård.",
+    "entrance": "Gå ind i venstre side af bygning J (der står J1), og tag plads i venteområdet. Jeg henter dig.",
+    "departuresUrl": "https://www.rejseplan.dk/bin/stboard.exe/mn?L=vs_rp4&boardType=dep&input=4975&ml=m&productsFilter=1111111111111111&selectDate=today&start=yes&time=now",
+    "journeyPlannerUrl": "https://www.rejseplan.dk/"
   },
   "online": {
     "platform": "Vi mødes på Whereby, som virker direkte i browseren – du skal ikke installere noget."

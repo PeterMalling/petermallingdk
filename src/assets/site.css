@@ -459,6 +459,10 @@ strong { font-weight: 700; }
   .hero-grid { grid-template-columns: 1fr; gap: 3rem; padding: 3.5rem 1.4rem 3.5rem; }
   .hero-portrait { justify-self: start; max-width: 260px; margin-left: 14px; }
   .hero-navy .btn-row .btn { flex: 1 1 100%; }
+  .hero-portrait figcaption { position: static; display: inline-block; margin-top: 1rem; background: transparent; color: #fff; box-shadow: none; padding: 0; }
+  .hero-portrait figcaption strong { color: #fff; }
+  .hero-portrait figcaption span { color: rgba(255,255,255,.7); }
+  .hero-portrait::before { inset: -14px 14px auto -14px; aspect-ratio: 4/5; }
 }
 
 /* Lys trust bar under den mørke hero */

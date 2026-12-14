@@ -4,7 +4,7 @@
 
   /* ---------- Gamle ankre fra én-side-versionen -> nye sider ---------- */
   var legacy = { '#booking': '/priser-og-booking/#afklaring', '#pris': '/priser-og-booking/', '#om': '/om-mig/',
-                 '#tilgang': '/det-hjaelper-jeg-med/#tilgang', '#temaer': '/det-hjaelper-jeg-med/', '#lokation': '/klinik-gl-holte/' };
+                 '#tilgang': '/det-hjaelper-jeg-med/#tilgang', '#temaer': '/det-hjaelper-jeg-med/', '#lokation': '/gl-holte/' };
   if ((location.pathname === '/' || location.pathname === '/index.html') && legacy[location.hash]) {
     location.replace(legacy[location.hash]);
     return;

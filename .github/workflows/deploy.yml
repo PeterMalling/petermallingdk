@@ -1,0 +1,37 @@
+name: Byg og udgiv petermalling.dk
+
+# Kører når der kommer nye ændringer på main – eller manuelt fra fanen "Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent koden
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Byg siden (src/ -> dist/)
+        run: python3 build.py
+
+      - name: Upload til cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          # FTP-kontoen skal have public_html/petermalling.dk/ som sin rodmappe
+          server-dir: ./

@@ -1,22 +1,27 @@
-# CLAUDE.md
+# CLAUDE.md – petermalling.dk
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Hjemmeside for Peter Malling, autoriseret psykolog i Gl. Holte og online. Skriv altid til Peter på dansk, varmt og uformelt. Al tekst på siden er på dansk.
 
-## Project Overview
+## Mål
+Siden skal skaffe selvbetalende klienter. De to primære knapper er "Book tid i Gl. Holte" og "Book online". Den gratis afklaringssamtale er kun en diskret, sekundær mulighed og må ikke konkurrere visuelt med de to.
 
-This is a single-file web project — no build tools, no package manager, no dependencies. Everything runs directly in the browser.
+## Struktur
+- `src/config.json` – ALLE booking-links, pris, varighed, afbud, adresse, telefon osv. Ret kun disse ting her, aldrig direkte i sidernes HTML. Tomme felter (`""`) vises ikke på siden.
+- `src/pages/*.html` – sidernes indhold. Første linje er en `<!--meta {...} -->`-blok med title og description (unikke pr. side).
+- `src/partials/layout.html` – fælles head, menu, footer, bookingvalg og sticky mobilknap.
+- `src/assets/` – `site.css`, `site.js` og billeder (webp).
+- `build.py` – bygger `dist/` (ignoreres af git). Kør `python3 build.py` efter hver ændring og tjek, at der ikke står `{{` tilbage i `dist/`.
+- `arkiv/` – gamle filer, udgives ikke.
 
-## Architecture
+Skabelonsyntaks: `{{site.email}}`, `{{cta:clinic}}`, `{{cta:online:Egen tekst}}`, `{{intro_link}}`, `{{email_link}}`, `{{phone_link}}`, `{{if felt}}…{{/if}}`. Se toppen af `build.py`.
 
-`tictactoe.html` is a self-contained Tic Tac Toe game with all HTML, CSS, and JavaScript in one file:
+## Regler
+- Opfind aldrig priser, credentials, ventetider, anmeldelser eller klienthistorier. Mangler en oplysning, så spørg Peter.
+- Ingen kursiv i overskrifter, ingen stockfotos, ingen popups, ingen sliders. Roligt, voksent design.
+- Bevar: én H1 pr. side, korrekt heading-hierarki, alt-tekster, synligt keyboard-fokus, `data-event` på bookinglinks (click_book_clinic, click_book_online, click_free_intro, click_phone, click_email).
+- Billeder: komprimér til webp (max ca. 1200 px bredt) og angiv width/height.
 
-- **Game logic**: `board` (9-element array), `current` (active player), `gameOver` flag
-- **AI**: Minimax algorithm in `minimax()` / `checkWinnerOn()` — unbeatable when playing as O
-- **Modes**: `vsComputer` toggle switches between human vs human and human vs AI
-- **Rendering**: `renderBoard()` rebuilds the DOM from scratch on every state change
-
-## Git & GitHub
-
-- Remote: https://github.com/PeterMalling/petermallingdk
-- Always commit and push after making changes
-- Use descriptive commit messages explaining *why*, not just *what*
+## Udgivelse
+- `main` er det, der ligger live. Et push til `main` bygger siden og uploader `dist/` til cPanel automatisk (`.github/workflows/deploy.yml`).
+- Arbejd derfor på en branch og lav en pull request. Peter godkender (merger), og så går det live efter et minuts tid.
+- Skriv commit-beskeder på dansk, så Peter kan følge med.

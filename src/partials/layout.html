@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESC%%">
+<link rel="canonical" href="%%CANONICAL%%">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:url" content="%%CANONICAL%%">
+<meta property="og:image" content="{{site.url}}/assets/img/egebaekgaard-1200.webp">
+<meta name="theme-color" content="#2d3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
+%%PRELOAD%%
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+%%JSONLD%%
+</script>
+</head>
+<body class="%%BODYCLASS%%">
+<a class="skip-link" href="#indhold">Spring til indhold</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">Peter Malling<span class="logo-sub">Autoriseret psykolog</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hovedmenu">
+      <span class="menu-toggle-bars" aria-hidden="true"></span><span class="menu-toggle-text">Menu</span>
+    </button>
+    <nav id="hovedmenu" class="main-nav" aria-label="Hovedmenu">
+      <ul>
+        %%NAV%%
+      </ul>
+    </nav>
+    <a href="/priser-og-booking/#book-tid" class="btn btn-nav" data-open-chooser aria-haspopup="dialog">Book tid</a>
+  </div>
+</header>
+
+<main id="indhold">
+%%CONTENT%%
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-logo">Peter Malling</p>
+      <p>Autoriseret psykolog · Autorisations-ID {{site.authId}}</p>
+      <p>{{site.venue}}, {{site.street}}<br>{{site.area}} · {{site.postalCode}} {{site.city}}</p>
+    </div>
+    <div>
+      <p class="footer-heading">Kontakt</p>
+      <p>{{email_link}}{{if site.phone}}<br>{{phone_link}}{{/if}}</p>
+      <p>CVR {{site.cvr}}</p>
+    </div>
+    <nav aria-label="Sidefod">
+      <p class="footer-heading">Book</p>
+      <ul>
+        <li><a href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">Tid i Gl. Holte</a></li>
+        <li><a href="{{booking.online.url}}" data-event="click_book_online" data-location="online">Online samtale</a></li>
+        <li><a href="/priser-og-booking/">Priser og vilkår</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<!-- Mobil: diskret sticky bookingknap -->
+<div class="sticky-book" aria-hidden="false">
+  <a href="/priser-og-booking/#book-tid" class="btn btn-primary btn-block" data-open-chooser aria-haspopup="dialog">Book tid</a>
+</div>
+
+<!-- Valg mellem Gl. Holte og online (åbnes af "Book tid") -->
+<div class="chooser" id="book-chooser" role="dialog" aria-modal="true" aria-labelledby="chooser-title" hidden>
+  <div class="chooser-backdrop" data-close-chooser></div>
+  <div class="chooser-panel">
+    <p class="chooser-title" id="chooser-title">Hvor vil du gerne mødes?</p>
+    <div class="chooser-options">
+      <a class="chooser-option" href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">
+        <strong>Gl. Holte</strong> <span>I klinikken på {{site.venue}}</span>
+      </a>
+      <a class="chooser-option" href="{{booking.online.url}}" data-event="click_book_online" data-location="online">
+        <strong>Online</strong> <span>Videosamtale, hvor du er</span>
+      </a>
+    </div>
+    <p class="chooser-meta">{{session.minutes}} minutter · {{session.price}}</p>
+    <button type="button" class="chooser-close" data-close-chooser>Luk</button>
+  </div>
+</div>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

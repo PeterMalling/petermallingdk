@@ -18,10 +18,18 @@
       "Gl. Holte",
       "Nærum",
       "Holte",
+      "Trørød",
       "Vedbæk",
+      "Søllerød",
       "Lyngby",
+      "Rudersdal",
       "Danmark"
-    ]
+    ],
+    "nearbyText": "Nærum, Holte, Trørød, Vedbæk, Søllerød og Lyngby",
+    "geo": {
+      "lat": "55.8275",
+      "lon": "12.535"
+    }
   },
   "booking": {
     "clinic": {

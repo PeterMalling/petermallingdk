@@ -369,3 +369,13 @@ strong { font-weight: 500; color: var(--ink); }
 .map-consent p { font-size: .85rem; color: var(--text); max-width: 260px; }
 .map-consent .btn { background: var(--warm); }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; } .contact-aside { padding: 1.5rem 1.2rem; } .contact-form .btn { width: 100%; } }
+
+/* ---------- Sekundær knap på mørk baggrund ---------- */
+.hero .btn-light, .on-dark .btn-light { color: var(--warm); border-color: rgba(245,240,232,.75); }
+.hero .btn-light:hover, .on-dark .btn-light:hover { background: var(--warm); color: var(--ink); border-color: var(--warm); }
+
+/* ---------- Videoramme (illustrerer kamera i øjenhøjde) ---------- */
+.video-frame { position: relative; background: #1f2420; border-radius: 14px; padding: 26px 14px 14px; box-shadow: 0 18px 40px rgba(26,26,24,.18); max-width: 520px; width: 100%; justify-self: center; }
+.video-cam { position: absolute; top: 9px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #0c0e0c; box-shadow: 0 0 0 2px #3a413b, 0 0 0 5px rgba(184,153,106,.35); }
+.video-screen { border-radius: 6px; overflow: hidden; aspect-ratio: 4/3; background: #2d3b2e; }
+.video-screen img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }

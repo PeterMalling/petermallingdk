@@ -1,6 +1,6 @@
 <!--meta {
-  "title": "Priser & booking – psykolog i Gl. Holte og online | Peter Malling",
-  "description": "En psykologsamtale hos Peter Malling varer 50 minutter og koster 1.200 kr. – i klinikken i Gl. Holte eller online. Læs om tilskud og afbud, og book selv en tid."
+  "title": "Priser & booking – online psykolog og klinik i Gl. Holte | Peter Malling",
+  "description": "En psykologsamtale hos Peter Malling varer 50 minutter og koster 1.200 kr. – online eller i klinikken i Gl. Holte. Læs om tilskud og afbud, og book selv en tid."
 } -->
 
 <section class="page-hero">
@@ -8,7 +8,7 @@
     <div>
       <span class="eyebrow">Priser &amp; booking</span>
       <h1>Pris, praktisk information og booking</h1>
-      <p class="lead">Alle samtaler varer {{session.minutes}} minutter og koster {{session.price}} – både i klinikken i Gl. Holte og online.</p>
+      <p class="lead">Alle samtaler varer {{session.minutes}} minutter og koster {{session.price}} – både online og i klinikken i Gl. Holte.</p>
     </div>
   </div>
 </section>
@@ -21,7 +21,7 @@
         <p class="price-big">{{session.price}} <small>pr. samtale</small></p>
         <ul class="price-facts" style="margin-top:1.8rem">
           <li><span class="k">Varighed</span><span class="v">{{session.minutes}} minutter</span></li>
-          <li><span class="k">Hvor</span><span class="v">I klinikken på {{site.venue}} i Gl. Holte eller online på video. Samme pris.</span></li>
+          <li><span class="k">Hvor</span><span class="v">Online på video eller i klinikken på {{site.venue}} i Gl. Holte. Samme pris.</span></li>
           {{if session.payment}}<li><span class="k">Betaling</span><span class="v">{{session.payment}}</span></li>{{/if}}
           <li><span class="k">Afbud</span><span class="v">{{session.cancellation}}</span></li>
           <li><span class="k">Tilskud</span><span class="v">Mulighed via Sygeforsikringen Danmark og sundhedsforsikringer – se nedenfor.</span></li>
@@ -33,8 +33,8 @@
         <h3>Book en samtale</h3>
         <p>Vælg, hvor du vil mødes. Du vælger selv tidspunkt i bookingkalenderen.</p>
         <div class="btn-row">
-          {{cta:clinic}}
           {{cta:online}}
+          {{cta:clinic::light}}
         </div>
         <p class="small-note" style="margin-top:1rem">{{site.venue}}, {{site.street}}, {{site.postalCode}} {{site.city}}</p>
       </div>

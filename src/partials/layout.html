@@ -59,8 +59,8 @@
     <nav aria-label="Sidefod">
       <p class="footer-heading">Book</p>
       <ul>
-        <li><a href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">Tid i Gl. Holte</a></li>
         <li><a href="{{booking.online.url}}" data-event="click_book_online" data-location="online">Online samtale</a></li>
+        <li><a href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">Tid i Gl. Holte</a></li>
         <li><a href="/priser-og-booking/">Priser og vilkår</a></li>
         <li><a href="/privatlivspolitik/">Privatlivspolitik</a></li>
       </ul>
@@ -79,11 +79,11 @@
   <div class="chooser-panel">
     <p class="chooser-title" id="chooser-title">Hvor vil du gerne mødes?</p>
     <div class="chooser-options">
-      <a class="chooser-option" href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">
-        <strong>Gl. Holte</strong> <span>I klinikken på {{site.venue}}</span>
-      </a>
       <a class="chooser-option" href="{{booking.online.url}}" data-event="click_book_online" data-location="online">
         <strong>Online</strong> <span>Videosamtale, hvor du er</span>
+      </a>
+      <a class="chooser-option" href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">
+        <strong>Gl. Holte</strong> <span>I klinikken på {{site.venue}}</span>
       </a>
     </div>
     <p class="chooser-meta">{{session.minutes}} minutter · {{session.price}}</p>

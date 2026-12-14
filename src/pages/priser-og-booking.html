@@ -8,7 +8,7 @@
     <div>
       <span class="eyebrow">Priser &amp; booking</span>
       <h1>Pris, praktisk information og booking</h1>
-      <p class="lead">Alle samtaler varer {{session.minutes}} minutter og koster {{session.price}} – både online og i klinikken i Gl. Holte.</p>
+      <p class="lead">Samme pris og samme længde, uanset om vi mødes online eller i klinikken i Gl. Holte.</p>
     </div>
   </div>
 </section>
@@ -24,7 +24,6 @@
           <li><span class="k">Hvor</span><span class="v">Online på video eller i klinikken på {{site.venue}} i Gl. Holte. Samme pris.</span></li>
           {{if session.payment}}<li><span class="k">Betaling</span><span class="v">{{session.payment}}</span></li>{{/if}}
           <li><span class="k">Afbud</span><span class="v">{{session.cancellation}}</span></li>
-          <li><span class="k">Tilskud</span><span class="v">Sygeforsikringen Danmark giver 300 kr. per session. Din sundhedsforsikring kan dække hele eller dele af udgiften – se nedenfor.</span></li>
           {{if session.referral}}<li><span class="k">Lægehenvisning</span><span class="v">{{session.referral}}</span></li>{{/if}}
           {{if session.waitingTime}}<li><span class="k">Ventetid</span><span class="v">{{session.waitingTime}}</span></li>{{/if}}
         </ul>
@@ -50,7 +49,7 @@
     <div class="fin-cards">
       <div class="fin-card">
         <h3>Du betaler selv</h3>
-        <p>{{session.price}} pr. samtale. Ingen venteliste på godkendelse, ingen tredjeparter. Den korteste og mest fleksible vej til at komme i gang.</p>
+        <p>Ingen venteliste på godkendelse, ingen tredjeparter. Den korteste og mest fleksible vej til at komme i gang.</p>
       </div>
       <div class="fin-card">
         <h3>Sygeforsikringen Danmark</h3>
@@ -72,8 +71,6 @@
 <section class="section" aria-labelledby="vilkaar">
   <div class="wrap-narrow prose">
     <h2 id="vilkaar">Vilkår</h2>
-    <h3>Afbud</h3>
-    <p>{{session.cancellation}}</p>
     <h3>Tavshedspligt</h3>
     <p>Som autoriseret psykolog har jeg tavshedspligt. Autorisations-ID: {{site.authId}} (Styrelsen for Patientsikkerhed).</p>
     <h3>Kontakt</h3>

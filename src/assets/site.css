@@ -1,14 +1,9 @@
-/* Skrifttyper hostes lokalt (ingen forbindelse til Google). Licens: SIL Open Font License. */
-@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/cormorant-garamond-latin-300-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/dm-sans-latin-300-normal.woff2') format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/dm-sans-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/dm-sans-latin-500-normal.woff2') format('woff2'); }
+/* Skrifttype hostes lokalt (ingen forbindelse til Google). Manrope, variabel vægt 200–800. Licens: SIL Open Font License. */
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2-variations'), url('fonts/manrope-latin-wght-normal.woff2') format('woff2'); }
 
 /* petermalling.dk – fælles styles
    Bygger videre på det eksisterende design: varm beige, mørkegrøn, guld,
-   Cormorant Garamond + DM Sans. Tekstfarver er gjort mørkere for bedre kontrast. */
+   Kun sans serif (Manrope). Tekstfarver er gjort mørkere for bedre kontrast. */
 
 :root {
   --ink: #1a1a18;
@@ -24,8 +19,8 @@
   --line: #ddd3c4;
   --radius: 3px;
   --header-h: 76px;
-  --serif: 'Cormorant Garamond', Georgia, serif;
-  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; /* kun sans serif */
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -107,7 +102,7 @@ strong { font-weight: 500; color: var(--ink); }
   .main-nav a { font-size: .74rem; letter-spacing: .05em; }
   .header-inner { gap: 1.2rem; padding: .8rem 1.5rem; }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   :root { --header-h: 64px; }
   .menu-toggle {
     display: inline-flex; align-items: center; gap: .55rem; order: 3; min-height: 44px; padding: 0 .4rem;
@@ -357,6 +352,7 @@ strong { font-weight: 500; color: var(--ink); }
 }
 .field textarea { resize: vertical; min-height: 160px; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--gold-dark); outline-offset: 1px; border-color: var(--gold-dark); }
+.field-optional { font-weight: 400; color: var(--muted); }
 .field-help { font-size: .88rem; color: var(--muted); margin-top: .4rem; }
 .field.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-error { background: #f6e3dc; border-left: 3px solid #a2462b; color: #5b2414; padding: .9rem 1.1rem; margin-bottom: 1.3rem; border-radius: var(--radius); }
@@ -379,3 +375,56 @@ strong { font-weight: 500; color: var(--ink); }
 .video-cam { position: absolute; top: 9px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #0c0e0c; box-shadow: 0 0 0 2px #3a413b, 0 0 0 5px rgba(184,153,106,.35); }
 .video-screen { border-radius: 6px; overflow: hidden; aspect-ratio: 4/3; background: #2d3b2e; }
 .video-screen img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+
+/* =========================================================
+   Typografi: kun sans serif (Manrope), store og stramme overskrifter
+   ========================================================= */
+html { font-size: 18px; }
+@media (max-width: 700px) { html { font-size: 17px; } }
+body { font-weight: 400; line-height: 1.7; letter-spacing: -0.005em; }
+h1, h2 { font-family: var(--sans); font-weight: 750; letter-spacing: -0.035em; line-height: 1.04; }
+h1 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); margin-bottom: 1.5rem; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+h3 { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+.page-hero h1 { font-size: clamp(2.4rem, 5.2vw, 4.4rem); }
+.lead { font-size: 1.2rem; line-height: 1.6; }
+.eyebrow, .section-label { font-weight: 700; letter-spacing: .14em; font-size: .72rem; }
+strong { font-weight: 700; }
+
+/* Knapper og menu: sætningsstil i stedet for versaler */
+.btn { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 700; padding: .95rem 1.7rem; }
+.btn-nav { font-size: .9rem; }
+.main-nav a { text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 600; }
+
+@media (max-width: 1280px) { .main-nav a { font-size: 1.05rem; } }
+.menu-toggle { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: .9rem; }
+.logo { font-family: var(--sans); font-weight: 800; letter-spacing: -0.02em; font-size: 1.35rem; }
+.logo-sub { font-weight: 600; letter-spacing: .14em; }
+@media (max-width: 1280px) { .logo { font-size: 1.2rem; } }
+.trust-bar li { text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 600; }
+
+/* Elementer der før brugte serif */
+.recognize-list li { font-family: var(--sans); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.015em; line-height: 1.45; }
+@media (max-width: 760px) { .recognize-list li { font-size: 1.12rem; } }
+.theme-num { font-family: var(--sans); font-weight: 800; font-size: 1rem; letter-spacing: .08em; }
+.choice-body h3 { font-family: var(--sans); font-weight: 750; font-size: 1.75rem; letter-spacing: -0.03em; }
+.price-big { font-family: var(--sans); font-weight: 800; letter-spacing: -0.04em; }
+.price-facts .k { font-weight: 700; letter-spacing: .1em; }
+.quote { font-family: var(--sans); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.015em; }
+.steps li::before { font-family: var(--sans); font-weight: 800; font-size: 1.6rem; }
+.footer-logo { font-family: var(--sans); font-weight: 800; letter-spacing: -0.02em; font-size: 1.4rem !important; }
+.footer-heading { font-weight: 700; letter-spacing: .12em; }
+.chooser-title { font-family: var(--sans); font-weight: 750; font-size: 1.6rem; letter-spacing: -0.03em; }
+.contact-aside h2 { font-size: 1.8rem; }
+.logos-row span { font-weight: 600; }
+.hero p { font-size: 1.2rem; }
+@media (max-width: 700px) { .hero p { font-size: 1.05rem; } }
+
+/* Menu og logo må ikke ombrydes */
+.main-nav a, .btn-nav, .logo, .logo-sub { white-space: nowrap; }
+.main-nav ul { gap: 1.5rem; }
+.main-nav a { font-size: .82rem; }
+@media (max-width: 1280px) { .main-nav ul { gap: 0; } }
+.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.9rem); }
+.hero-content > p { max-width: 660px; }
+.hero-content > h1 { max-width: 920px; }

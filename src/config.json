@@ -36,7 +36,7 @@
     },
     "intro": {
       "url": "/kontakt/?emne=afklaring#besked",
-      "label": "Skriv til mig om en kort gratis afklaringssamtale",
+      "label": "Kontakt mig om en gratis forsamtale",
       "event": "click_free_intro"
     }
   },
@@ -50,7 +50,7 @@
     "waitingTime": "Tid inden for en uge"
   },
   "intro": {
-    "minutes": "15–20"
+    "minutes": "15"
   },
   "clinic": {
     "floor": "Klinikken ligger i stueplan i bygning J.",

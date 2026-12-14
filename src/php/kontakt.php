@@ -41,7 +41,7 @@ if ($t > 0 && (time() - intdiv($t, 1000)) < 3) {
 }
 
 $topics = [
-    'afklaring'  => 'Gratis afklaringssamtale',
+    'afklaring'  => 'Gratis forsamtale',
     'sporgsmaal' => 'Spørgsmål før booking',
     'andet'      => 'Andet',
 ];
@@ -49,6 +49,7 @@ $topicKey = (string)($_POST['emne'] ?? 'andet');
 $topic    = $topics[$topicKey] ?? 'Andet';
 $name     = clean_line((string)($_POST['navn'] ?? ''), 100);
 $email    = clean_line((string)($_POST['email'] ?? ''), 150);
+$phone    = clean_line((string)($_POST['telefon'] ?? ''), 30);
 $message  = trim(mb_substr((string)($_POST['besked'] ?? ''), 0, 3000));
 
 if ($name === '' || $message === '') {
@@ -62,6 +63,9 @@ $subject = '=?UTF-8?B?' . base64_encode("Besked fra hjemmesiden: $topic – $nam
 $body  = "Emne: $topic\n";
 $body .= "Navn: $name\n";
 $body .= "E-mail: $email\n";
+if ($phone !== '') {
+    $body .= "Telefon: $phone\n";
+}
 $body .= "Sendt: " . date('d-m-Y H:i') . "\n\n";
 $body .= $message . "\n";
 

@@ -1,6 +1,6 @@
 <!--meta {
   "title": "Kontakt – psykolog Peter Malling, Gl. Holte",
-  "description": "Skriv til psykolog Peter Malling, eller få en kort gratis afklaringssamtale. Klinik på Egebækgård, Egebækvej 98, 2850 Nærum (Gl. Holte) med gratis parkering."
+  "description": "Skriv til psykolog Peter Malling, eller få en gratis forsamtale på 15 minutter. Klinik på Egebækgård, Egebækvej 98, 2850 Nærum (Gl. Holte) med gratis parkering."
 } -->
 
 <section class="page-hero">
@@ -22,7 +22,7 @@
         <div class="field">
           <label for="emne">Hvad drejer det sig om?</label>
           <select id="emne" name="emne">
-            <option value="afklaring">Kort, gratis afklaringssamtale</option>
+            <option value="afklaring">Gratis forsamtale (15 min. i telefonen)</option>
             <option value="sporgsmaal">Spørgsmål før jeg booker</option>
             <option value="andet">Andet</option>
           </select>
@@ -36,9 +36,13 @@
           <input id="email" name="email" type="email" autocomplete="email" required maxlength="150">
         </div>
         <div class="field">
+          <label for="telefon">Telefonnummer <span class="field-optional">(til forsamtalen)</span></label>
+          <input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="30">
+        </div>
+        <div class="field">
           <label for="besked">Besked</label>
           <textarea id="besked" name="besked" rows="6" required maxlength="3000" aria-describedby="besked-hjaelp"></textarea>
-          <p class="field-help" id="besked-hjaelp">Skriv kort, hvad det drejer sig om. Du behøver ikke skrive detaljer om dit helbred – det kan vi tale om.</p>
+          <p class="field-help" id="besked-hjaelp">Skriv kort, hvad det drejer sig om – og gerne hvornår jeg kan ringe, hvis du ønsker en forsamtale. Du behøver ikke skrive detaljer om dit helbred.</p>
         </div>
         <div class="field hp" aria-hidden="true">
           <label for="website">Lad dette felt være tomt</label>

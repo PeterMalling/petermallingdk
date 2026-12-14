@@ -122,7 +122,7 @@ def jsonld(page_url, page_title, page_desc):
         "url": base + "/",
         "email": s["email"],
         "image": base + "/assets/img/egebaekgaard-1200.webp",
-        "logo": base + "/assets/img/peter-malling.jpg",
+        "logo": base + "/assets/img/peter-portraet.jpg",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": s["street"],
@@ -149,7 +149,7 @@ def jsonld(page_url, page_title, page_desc):
         "@id": base + "/#peter",
         "name": s["name"],
         "jobTitle": "Autoriseret psykolog",
-        "image": base + "/assets/img/peter-malling.jpg",
+        "image": base + "/assets/img/peter-portraet.jpg",
         "url": base + "/om-mig/",
         "worksFor": {"@id": base + "/#praksis"},
         "hasCredential": {

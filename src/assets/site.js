@@ -108,7 +108,7 @@
     var fejl = params.get('fejl');
     if (fejl) {
       var msgs = { mangler: 'Udfyld venligst navn og besked.', email: 'Tjek venligst din e-mailadresse.',
-                   send: 'Beskeden kunne ikke sendes. Prøv igen, eller skriv direkte til peter@petermalling.dk.' };
+                   send: 'Beskeden kunne ikke sendes. Prøv igen, eller skriv direkte til info@petermalling.dk.' };
       var box = document.createElement('p');
       box.className = 'form-error'; box.setAttribute('role', 'alert');
       box.textContent = msgs[fejl] || msgs.send;

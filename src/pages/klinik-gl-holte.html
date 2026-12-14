@@ -40,12 +40,13 @@
   <div class="wrap two-col">
     <div>
       <span class="section-label">Praktisk</span>
-      <h2 id="find-vej">Find vej</h2>
+      <h2 id="find-vej">Sådan finder du vej</h2>
       <ul class="price-facts">
-        <li><span class="k">Adresse</span><span class="v">{{site.venue}}, {{site.street}}<br>{{site.postalCode}} {{site.city}} (Gl. Holte)</span></li>
+        <li><span class="k">Adresse</span><span class="v">{{site.venue}}, {{site.street}}<br>{{site.postalCode}} {{site.city}} (Gl. Holte){{if clinic.floor}}<br>{{clinic.floor}}{{/if}}</span></li>
+        {{if clinic.driving}}<li><span class="k">Bil</span><span class="v">{{clinic.driving}}</span></li>{{/if}}
         {{if clinic.parking}}<li><span class="k">Parkering</span><span class="v">{{clinic.parking}}</span></li>{{/if}}
-        {{if clinic.transport}}<li><span class="k">Offentlig transport</span><span class="v">{{clinic.transport}}</span></li>{{/if}}
-        {{if clinic.entrance}}<li><span class="k">Indgang</span><span class="v">{{clinic.entrance}}</span></li>{{/if}}
+        {{if clinic.transport}}<li><span class="k">Bus</span><span class="v">{{clinic.transport}}</span></li>{{/if}}
+        {{if clinic.entrance}}<li><span class="k">Når du kommer</span><span class="v">{{clinic.entrance}}</span></li>{{/if}}
         <li><span class="k">Samtale</span><span class="v">{{session.minutes}} minutter · {{session.price}}</span></li>
       </ul>
       <p style="margin-top:1.4rem"><a class="text-link" href="{{site.mapsUrl}}" rel="noopener">Åbn adressen i Google Maps</a></p>

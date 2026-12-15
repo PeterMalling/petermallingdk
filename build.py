@@ -15,7 +15,7 @@ Skabelon-syntaks i src/pages/*.html og src/partials/*.html:
   {{email_link}} {{phone_link}}  -> kontaktlinks med analytics-event
   {{if session.payment}} ... {{/if}}  -> vises kun hvis feltet ikke er tomt
 """
-import html, json, re, shutil
+import hashlib, html, json, re, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -185,6 +185,10 @@ def build():
         shutil.rmtree(DIST)
     shutil.copytree(SRC / "assets", DIST / "assets")
     layout = (SRC / "partials" / "layout.html").read_text(encoding="utf-8")
+    # Giv ændrede filer en ny URL, også når telefonen har gemt den gamle udgave.
+    for name in ("site.css", "site.js"):
+        digest = hashlib.sha256((DIST / "assets" / name).read_bytes()).hexdigest()[:12]
+        layout = layout.replace(f'/assets/{name}"', f'/assets/{name}?v={digest}"')
     base = CFG["site"]["url"].rstrip("/")
     urls = []
     for slug, fname, navlabel in PAGES:

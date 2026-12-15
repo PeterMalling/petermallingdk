@@ -459,13 +459,64 @@ strong { font-weight: 700; }
 .trust-light li { color: var(--ink); }
 
 /* Kompakte emnelinks på forsiden */
-.topic-links { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.2rem; }
-.topic-links a { display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.4rem; background: var(--warm); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); transition: border-color .2s, transform .2s; }
-.topic-links a:hover { border-color: var(--accent); }
-.topic-links a span { font-size: .8rem; font-weight: 800; color: var(--gold-dark); letter-spacing: .08em; }
-.topic-links a::after { content: '→'; margin-left: auto; color: var(--accent); font-weight: 400; }
-@media (max-width: 960px) { .topic-links { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .topic-links { grid-template-columns: 1fr; } }
+#omraader { text-wrap: balance; }
+.topic-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+.topic-links a {
+  display: block;
+  position: relative;
+  height: 100%;
+  padding: 1.35rem;
+  background: var(--warm);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--accent);
+  text-decoration: none;
+  transition: border-color .2s, background-color .2s;
+}
+.topic-links strong {
+  display: block;
+  padding-right: 1.65rem;
+  color: inherit;
+  font-size: 1.12rem;
+  font-weight: 750;
+  line-height: 1.28;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.topic-links small {
+  display: block;
+  margin-top: .5rem;
+  color: var(--text);
+  font-size: .96rem;
+  font-weight: 400;
+  line-height: 1.52;
+}
+.topic-links a::after {
+  content: '→';
+  position: absolute;
+  right: 1.25rem;
+  top: 1.35rem;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--gold-dark);
+}
+.topic-links a:is(:hover, :focus-visible) { border-color: var(--gold-dark); background: #fffaf3; }
+@media (max-width: 960px) { .topic-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  #omraader { scroll-margin-top: 2rem; }
+  .topic-links { grid-template-columns: 1fr; gap: .8rem; margin-top: 1.35rem; }
+  .topic-links a { padding: 1.1rem; }
+  .topic-links a::after { top: 1.1rem; right: 1rem; }
+  .topic-links strong { font-size: 1.08rem; }
+  .topic-links small { font-size: 1rem; }
+}
+
 
 /* Foto oppefra (øjenkontakt) */
 .photo-oppefra { max-width: 480px; width: 100%; justify-self: center; aspect-ratio: 4/5; border-radius: 10px; box-shadow: 0 24px 50px rgba(21,24,31,.18); }
@@ -483,10 +534,6 @@ body { overflow-wrap: anywhere; }
 .hero-navy .fee { color: var(--warm); }
 .situations { display: grid; grid-template-columns: repeat(3,1fr); list-style: none; gap: 2rem; margin-top: 2rem; }
 .situations li { padding-top: 1rem; border-top: 2px solid var(--gold); }
-.topic-links a { flex-direction: column; align-items: flex-start; gap: .55rem; height: 100%; }
-.topic-links strong { font-weight: 750; }
-.topic-links small { font-size: .96rem; font-weight: 400; line-height: 1.55; }
-.topic-links a::after { margin-top: auto; font-size: 1.3rem; }
 .after-topics, .next, .reading h2 { margin-top: 2.4rem; }
 .reading h2:first-child { margin-top: 0; }
 .reading p { line-height: 1.75; }

@@ -55,7 +55,7 @@
     "cancellation": "Afbud senest kl. 12 dagen før. Ved senere afbud betales fuld pris.",
     "payment": "MobilePay",
     "referral": "Det er ikke muligt at bruge lægehenvisning hos mig.",
-    "waitingTime": ""
+    "waitingTime": "Tid inden for en uge"
   },
   "intro": {
     "minutes": "15"

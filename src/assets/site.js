@@ -89,6 +89,19 @@
     });
   }
 
+  /* ---------- Fast mobilknap: vises først, når sidens første bookingknapper er ude af syne ---------- */
+  var sticky = document.querySelector('.sticky-book');
+  var anchor = document.querySelector('[data-sticky-anchor]');
+  if (sticky) {
+    if (anchor && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        sticky.classList.toggle('is-visible', !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0);
+      }).observe(anchor);
+    } else {
+      sticky.classList.add('is-visible');
+    }
+  }
+
   /* ---------- Kontaktformular ---------- */
   var form = document.querySelector('[data-contact-form]');
   if (form) {

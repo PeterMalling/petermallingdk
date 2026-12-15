@@ -58,7 +58,6 @@
     </div>
     <nav aria-label="Sidefod">
       <p class="footer-heading">Book</p>
-      <p>{{session.minutes}} minutter · {{session.price}}</p>
       <ul>
         <li><a href="{{booking.online.url}}" data-event="click_book_online" data-location="online">{{booking.online.label}}</a></li>
         <li><a href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">{{booking.clinic.label}}</a></li>
@@ -69,12 +68,16 @@
   </div>
 </footer>
 
+<!-- Mobil: fast "Book tid"-knap -->
+<div class="sticky-book">
+  <a href="/priser-og-booking/#book-tid" class="btn btn-primary btn-block" data-open-chooser aria-haspopup="dialog">Book tid</a>
+</div>
+
 <!-- Valg mellem Gl. Holte og online (åbnes af "Book tid") -->
 <div class="chooser" id="book-chooser" role="dialog" aria-modal="true" aria-labelledby="chooser-title" hidden>
   <div class="chooser-backdrop" data-close-chooser></div>
   <div class="chooser-panel">
     <p class="chooser-title" id="chooser-title">Hvor vil du gerne mødes?</p>
-    <p class="fee">{{session.minutes}} minutter · {{session.price}}</p>
     <div class="chooser-options">
       <a class="chooser-option" href="{{booking.online.url}}" data-event="click_book_online" data-location="online">
         <strong>Book videosamtale</strong> <span>Online, hvor du er</span>

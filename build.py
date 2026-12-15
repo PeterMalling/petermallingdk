@@ -196,6 +196,9 @@ def build():
         m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", raw, re.S)
         meta = json.loads(m.group(1))
         body = raw[m.end():]
+        # Mobilens faste "Book tid" vises først, når sidens første bookingknapper er scrollet ud af syne
+        if "data-sticky-anchor" not in body:
+            body = re.sub(r'<div class="btn-row">', '<div class="btn-row" data-sticky-anchor>', body, count=1)
         for partial in ("topics", "booking", "price"):
             token = "{{partial:" + partial + "}}"
             if token in body:

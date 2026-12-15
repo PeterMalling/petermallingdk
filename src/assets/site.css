@@ -309,6 +309,18 @@ strong { font-weight: 500; color: var(--ink); }
 @media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr; gap: 1.8rem; } .site-footer { padding: 3rem 1.4rem 7rem; } }
 
 /* Valg af samtale */
+/* ---------- Mobil: fast "Book tid"-knap ---------- */
+.sticky-book { display: none; }
+@media (max-width: 760px) {
+  .sticky-book {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom));
+    background: rgba(245,240,232,.96); border-top: 1px solid var(--line);
+    transform: translateY(110%); transition: transform .25s ease;
+  }
+  .sticky-book.is-visible { transform: translateY(0); }
+  .sticky-book .btn { min-height: 50px; }
+}
 .chooser[hidden] { display: none; }
 .chooser { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; }
 .chooser-backdrop { position: absolute; inset: 0; background: rgba(14,20,33,.55); }

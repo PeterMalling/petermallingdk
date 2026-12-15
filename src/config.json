@@ -80,7 +80,7 @@
   },
   "analytics": {
     "_note": "Umami Cloud (cookiefri statistik). Indsæt website-ID fra cloud.umami.is. Tom streng = ingen statistik.",
-    "umamiWebsiteId": ""
+    "umamiWebsiteId": "8f42b7a9-ffd0-4ae3-ac26-9b7fb6b253ed"
   },
   "mapEmbedUrl": "https://www.google.com/maps?q=Egeb%C3%A6kvej+98,+2850+N%C3%A6rum&output=embed"
 }

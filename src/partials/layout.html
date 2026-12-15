@@ -27,7 +27,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="logo">Peter Malling<span class="logo-sub">Autoriseret psykolog</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hovedmenu">
+    <button class="menu-toggle" aria-label="Menu" type="button" aria-expanded="false" aria-controls="hovedmenu">
       <span class="menu-toggle-bars" aria-hidden="true"></span><span class="menu-toggle-text">Menu</span>
     </button>
     <nav id="hovedmenu" class="main-nav" aria-label="Hovedmenu">
@@ -58,9 +58,10 @@
     </div>
     <nav aria-label="Sidefod">
       <p class="footer-heading">Book</p>
+      <p>{{session.minutes}} minutter · {{session.price}}</p>
       <ul>
-        <li><a href="{{booking.online.url}}" data-event="click_book_online" data-location="online">Online samtale</a></li>
-        <li><a href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">Tid i Gl. Holte</a></li>
+        <li><a href="{{booking.online.url}}" data-event="click_book_online" data-location="online">{{booking.online.label}}</a></li>
+        <li><a href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">{{booking.clinic.label}}</a></li>
         <li><a href="/priser-og-booking/">Priser og vilkår</a></li>
         <li><a href="/privatlivspolitik/">Privatlivspolitik</a></li>
       </ul>
@@ -68,22 +69,18 @@
   </div>
 </footer>
 
-<!-- Mobil: diskret sticky bookingknap -->
-<div class="sticky-book" aria-hidden="false">
-  <a href="/priser-og-booking/#book-tid" class="btn btn-primary btn-block" data-open-chooser aria-haspopup="dialog">Book tid</a>
-</div>
-
 <!-- Valg mellem Gl. Holte og online (åbnes af "Book tid") -->
 <div class="chooser" id="book-chooser" role="dialog" aria-modal="true" aria-labelledby="chooser-title" hidden>
   <div class="chooser-backdrop" data-close-chooser></div>
   <div class="chooser-panel">
     <p class="chooser-title" id="chooser-title">Hvor vil du gerne mødes?</p>
+    <p class="fee">{{session.minutes}} minutter · {{session.price}}</p>
     <div class="chooser-options">
       <a class="chooser-option" href="{{booking.online.url}}" data-event="click_book_online" data-location="online">
-        <strong>Online</strong> <span>Videosamtale, hvor du er</span>
+        <strong>Book videosamtale</strong> <span>Online, hvor du er</span>
       </a>
       <a class="chooser-option" href="{{booking.clinic.url}}" data-event="click_book_clinic" data-location="clinic">
-        <strong>Gl. Holte</strong> <span>I samtalerummet på {{site.venue}}</span>
+        <strong>Book samtale i Gl. Holte</strong> <span>I samtalerummet på {{site.venue}}</span>
       </a>
     </div>
     <button type="button" class="chooser-close" data-close-chooser>Luk</button>

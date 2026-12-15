@@ -3,12 +3,12 @@
 Hjemmeside for Peter Malling, autoriseret psykolog i Gl. Holte og online. Skriv altid til Peter på dansk, varmt og uformelt. Al tekst på siden er på dansk.
 
 ## Mål
-Siden skal skaffe selvbetalende klienter. De to primære knapper er "Book tid i Gl. Holte" og "Book online". Den gratis afklaringssamtale er kun en diskret, sekundær mulighed og må ikke konkurrere visuelt med de to.
+Siden skal skaffe selvbetalende klienter. De to primære knapper er "Book samtale i Gl. Holte" og "Book videosamtale". Den gratis afklaringssamtale er kun en diskret, sekundær mulighed og må ikke konkurrere visuelt med de to.
 
 ## Struktur
 - `src/config.json` – ALLE booking-links, pris, varighed, afbud, adresse, telefon osv. Ret kun disse ting her, aldrig direkte i sidernes HTML. Tomme felter (`""`) vises ikke på siden.
 - `src/pages/*.html` – sidernes indhold. Første linje er en `<!--meta {...} -->`-blok med title og description (unikke pr. side).
-- `src/partials/layout.html` – fælles head, menu, footer, bookingvalg og sticky mobilknap.
+- `src/partials/layout.html` – fælles head, menu, footer, bookingvalg og mobilmenu.
 - `src/assets/` – `site.css`, `site.js` og billeder (webp).
 - `build.py` – bygger `dist/` (ignoreres af git). Kør `python3 build.py` efter hver ændring og tjek, at der ikke står `{{` tilbage i `dist/`.
 - `arkiv/` – gamle filer, udgives ikke.

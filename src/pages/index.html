@@ -1,6 +1,6 @@
 <!--meta {
-  "title": "Online psykolog & psykolog i Gl. Holte | Autoriseret psykolog Peter Malling",
-  "description": "Autoriseret psykolog online i hele Danmark og på Egebækgård i Gl. Holte (Nærum) – tæt på Holte, Trørød, Vedbæk og Lyngby. Hjælp til stress, angst og livskriser.",
+  "title": "Psykolog i Holte og Nærum – også online | Peter Malling",
+  "description": "Autoriseret psykolog i Gl. Holte ved Nærum. Få hjælp til stress, tankemylder, angst og arbejdsliv. Book en samtale i klinikken eller online.",
   "preload": "<link rel=\"preload\" as=\"image\" href=\"/assets/img/peter-portraet-800.webp\" imagesrcset=\"/assets/img/peter-portraet-480.webp 480w, /assets/img/peter-portraet-800.webp 800w\" imagesizes=\"(max-width: 900px) 260px, 380px\" fetchpriority=\"high\">",
   "bodyClass": "page-home"
 } -->
@@ -8,14 +8,15 @@
 <section class="hero hero-navy" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-text">
-      <span class="eyebrow">Autoriseret psykolog · online og i Gl. Holte</span>
-      <h1 id="hero-title">Psykologhjælp, når noget er blevet svært at stå med alene</h1>
-      <p>Samtaler for voksne med stress, angst, tankemylder, livskriser og problemer i arbejdslivet eller i relationer. Vi tager udgangspunkt i det, der fylder for dig, og arbejder konkret hen imod den forandring, du ønsker.</p>
-      <div class="btn-row" data-sticky-anchor>
+      <span class="eyebrow">Autoriseret psykolog · Gl. Holte og online</span>
+      <h1 id="hero-title">Du er vant til at løse problemer. Hvad gør du, når det gælder dig selv?</h1>
+      <p>Du tager ansvar og tænker tingene grundigt igennem. Alligevel kan tankerne blive ved, længe efter at arbejdsdagen er slut.</p>
+      <p>Jeg hjælper voksne med stress, tankemylder, angst og svære valg i arbejds- og privatlivet. Som psykolog og tidligere leder kender jeg selv presset ved at stå med ansvaret.</p>
+      <div class="btn-row">
         {{cta:online}}
-        {{cta:clinic::light}}
+        {{cta:clinic}}
       </div>
-      <p class="intro-note">Er du i tvivl? {{intro_link:Kontakt mig om en gratis forsamtale}}</p>
+      {{partial:price}}
     </div>
     <figure class="hero-portrait">
       <img src="/assets/img/peter-portraet-800.webp" srcset="/assets/img/peter-portraet-480.webp 480w, /assets/img/peter-portraet-800.webp 800w" sizes="(max-width: 900px) 260px, 380px" width="800" height="1000" alt="Peter Malling, autoriseret psykolog" fetchpriority="high">
@@ -24,46 +25,40 @@
   </div>
 </section>
 
-<div class="trust-bar trust-light" role="region" aria-label="Kort om praksis">
-  <ul>
-    <li>Autoriseret psykolog</li>
-    <li>Online i hele Danmark</li>
-    <li>Samtalerum i Gl. Holte</li>
-    <li>Book selv en tid</li>
-    {{if session.waitingTime}}<li>{{session.waitingTime}}</li>{{/if}}
-  </ul>
-</div>
-
-<section class="section" aria-labelledby="genkend">
-  <div class="wrap">
-    <span class="section-label">Måske kender du det</span>
-    <h2 id="genkend">Kan du genkende dette?</h2>
-    <ul class="recognize-list">
-      <li>Tankerne fortsætter, selv når du egentlig burde kunne slappe af.</li>
-      <li>Du fungerer måske stadig udadtil, men bruger efterhånden meget energi på at holde sammen på det.</li>
-      <li>Der er sket noget i dit arbejde, dit parforhold eller dit liv, som du har svært ved at finde vej i.</li>
-      <li>Du ved måske godt, hvad du burde gøre, men det ændrer ikke rigtigt på, hvordan du har det.</li>
-    </ul>
-    <p class="recognize-after">Du behøver ikke vide præcis, hvad du fejler, før du tager kontakt. Det finder vi ud af sammen.</p>
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <h2>En psykolog, der kender arbejdslivet indefra</h2>
+      <p>Jeg hedder Peter Malling. I omkring 30 år har jeg arbejdet med mennesker, ledelse, IT og forandringer i danske og internationale organisationer.</p>
+      <p>Jeg ved, hvordan det er at skulle gennemføre en beslutning, man selv er i tvivl om, og samtidig være den, andre går til for at få svar.</p>
+      <p>I samtalerne er jeg direkte og nysgerrig. Jeg spørger ind til det, du tager for givet, og hjælper dig med at undersøge, hvor du har mulighed for at gøre noget anderledes.</p>
+      <p><a class="text-link" href="/om-mig/">Læs mere om mig</a></p>
+    </div>
+    <div class="figure"><img src="/assets/img/samtalerum-720.webp" srcset="/assets/img/samtalerum-720.webp 720w, /assets/img/samtalerum-1200.webp 1200w" sizes="(max-width:900px) 100vw, 560px" width="1200" height="549" loading="lazy" alt="De to lænestole ved vinduerne i mit samtalerum på Egebækgård"></div>
   </div>
 </section>
-
-<section class="section bg-light" aria-labelledby="temaer">
+<section class="section bg-dark on-dark">
   <div class="wrap">
-    <span class="section-label">Det hjælper jeg med</span>
-    <h2 id="temaer">Det arbejder vi typisk med</h2>
-    <ul class="topic-links">
-      <li><a href="/det-hjaelper-jeg-med/#omraader"><span>01</span>Tankemylder og bekymring</a></li>
-      <li><a href="/det-hjaelper-jeg-med/#omraader"><span>02</span>Stress og høje krav</a></li>
-      <li><a href="/det-hjaelper-jeg-med/#omraader"><span>03</span>Angst og indre uro</a></li>
-      <li><a href="/det-hjaelper-jeg-med/#omraader"><span>04</span>Eksistentielle valg og livskriser</a></li>
-      <li><a href="/det-hjaelper-jeg-med/#omraader"><span>05</span>Ledercoaching og arbejdsliv</a></li>
-      <li><a href="/det-hjaelper-jeg-med/#omraader"><span>06</span>Noget du ikke kan sætte ord på</a></li>
+    <h2>Kan du genkende dig selv?</h2>
+    <ul class="situations">
+      <li>Du har for længst lukket computeren, men inde i hovedet er du stadig i gang med dagens møde.</li>
+      <li>Andre oplever, at du har styr på det. Selv kan du mærke, hvor mange kræfter det efterhånden kræver.</li>
+      <li>Du har vendt en beslutning om dit arbejde eller dit forhold igen og igen. Du er stadig lige meget i tvivl.</li>
     </ul>
-    <p style="margin-top:2rem"><a class="text-link" href="/det-hjaelper-jeg-med/">Læs mere om, hvad jeg hjælper med, og hvordan vi arbejder</a></p>
   </div>
 </section>
-
+{{partial:topics}}
+<section class="section">
+  <div class="wrap-narrow">
+    <h2>Sådan arbejder jeg</h2>
+    <p>Forestil dig, at du ligger vågen efter en svær samtale. Du gennemgår det, du sagde, og prøver at regne ud, hvad den anden tænker om dig.</p>
+      <p>Vi kan undersøge, hvad der sker, når du bruger aftenen på at finde et sikkert svar. Vi kan også tale om, hvorfor det betyder så meget for dig at få samtalen gjort god igen. Hvad fortæller det om den kollega, leder eller partner, du gerne vil være?</p>
+    <p>I <a href="/metakognitiv-terapi/">metakognitiv terapi</a> undersøger vi, hvor meget plads du giver grublerierne. I <a href="/narrativ-terapi/">narrativ terapi</a> går vi på opdagelse i, hvad der er vigtigt for dig, og hvordan du kan handle på det.</p>
+    <h2 class="next">Den første samtale</h2>
+    <p>Du kan begynde med en konkret situation fra din hverdag. Jeg spørger ind til, hvad der skete, og hvad du gerne ville have kunnet gøre. Sammen finder vi ud af, hvad det vil være mest hjælpsomt at arbejde videre med.</p>
+    <a class="text-link" href="/foerste-samtale/">Sådan foregår den første samtale</a>
+  </div>
+</section>
 <section class="section" id="book-tid" aria-labelledby="online-title">
   <div class="wrap two-col">
     <div class="figure photo-oppefra">
@@ -75,7 +70,7 @@
       <p class="lead">De fleste af mine samtaler foregår på video – fra dit eget hjem eller kontor, uanset hvor i Danmark du bor.</p>
       <p>Kameraet sidder i øjenhøjde midt på min skærm, så du oplever, at jeg ser dig i øjnene. Og vi kan tegne og skrive sammen på min delte tablet undervejs.</p>
       <div class="btn-row">
-        {{cta:online:Se ledige tider online}}
+        {{cta:online}}
       </div>
       <p style="margin-top:1rem"><a class="text-link" href="/online-psykolog/">Sådan foregår en online samtale</a></p>
     </div>
@@ -89,7 +84,7 @@
       <h2 id="klinik-title">Foretrækker du at sidde i samme rum?</h2>
       <p class="lead">Så kan vi mødes i mit samtalerum på Egebækgård, en gammel herregård i det grønne i Gl. Holte – med gratis parkering og tæt på Nærum, Holte, Trørød, Vedbæk og Lyngby.</p>
       <div class="btn-row">
-        {{cta:clinic:Se ledige tider i Gl. Holte:light}}
+        {{cta:clinic}}
       </div>
       <p style="margin-top:1rem"><a class="text-link" href="/gl-holte/">Om samtalerummet og find vej</a></p>
     </div>
@@ -99,24 +94,16 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="om-title">
+<section class="section">
   <div class="wrap-narrow">
-    <span class="section-label">Om mig</span>
-    <h2 id="om-title">Hvem kommer du til at sidde overfor?</h2>
-    <p class="lead">Jeg er autoriseret psykolog og har i mange år arbejdet som leder og managementkonsulent i grænsefeltet mellem IT, ledelse og erhvervspsykologi. Jeg kender de krav, ledere og specialister står i, indefra.</p>
-    <p>I samtalen er jeg direkte og nysgerrig. Jeg er interesseret i, hvad der faktisk holder dig fast – ikke i at kortlægge alt det, der ikke kan ændres. Fagligt bygger jeg på metakognitiv og narrativ terapi, og jeg tilbyder også ledercoaching.</p>
-    <p style="margin-top:1.4rem"><a class="text-link" href="/om-mig/">Læs mere om mig</a></p>
-  </div>
-</section>
-
-<section class="section bg-accent on-dark cta-band" aria-labelledby="slut-cta">
-  <div class="wrap">
-    <h2 id="slut-cta">Klar til at tage det første skridt?</h2>
-    <p>En samtale varer {{session.minutes}} minutter og koster {{session.price}} – online eller i Gl. Holte. Du vælger selv et tidspunkt, der passer dig.</p>
-    <div class="btn-row">
-      {{cta:online}}
-      {{cta:clinic::light}}
+    <h2>Pris og praktiske spørgsmål</h2>
+    <p>En samtale på {{session.minutes}} minutter koster {{session.price}} både på video og i klinikken. <a href="/priser-og-booking/#tilskud">Læs om tilskud</a>.</p>
+    <div class="faq">
+      <details><summary>Skal jeg forberede mig?</summary><p>Nej. Vi kan tage udgangspunkt i noget, du har oplevet i ugens løb.</p></details>
+      <details><summary>Hvordan mødes vi på video?</summary><p>{{online.platform}} Find et sted, hvor du kan tale uforstyrret.</p></details>
+      <details><summary>Hvor kan jeg parkere?</summary><p>{{clinic.parking}} <a href="/gl-holte/#find-vej">Se vejbeskrivelsen</a>.</p></details>
+      <details><summary>Hvad hvis jeg er i tvivl om, vi passer sammen?</summary><p>Du kan få en gratis telefonsamtale på {{intro.minutes}} minutter, før du beslutter dig. {{intro_link}}.</p></details>
     </div>
-    <p class="intro-note" style="margin-top:1.4rem"><a class="text-link" href="/priser-og-booking/">Priser, tilskud og vilkår</a> · {{intro_link:Gratis forsamtale}}</p>
   </div>
 </section>
+{{partial:booking}}

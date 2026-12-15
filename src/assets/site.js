@@ -3,7 +3,7 @@
   'use strict';
 
   /* ---------- Gamle ankre fra én-side-versionen -> nye sider ---------- */
-  var legacy = { '#booking': '/priser-og-booking/#afklaring', '#pris': '/priser-og-booking/', '#om': '/om-mig/',
+  var legacy = { '#booking': '/priser-og-booking/#book-tid', '#pris': '/priser-og-booking/', '#om': '/om-mig/',
                  '#tilgang': '/det-hjaelper-jeg-med/#tilgang', '#temaer': '/det-hjaelper-jeg-med/', '#lokation': '/gl-holte/' };
   if ((location.pathname === '/' || location.pathname === '/index.html') && legacy[location.hash]) {
     location.replace(legacy[location.hash]);
@@ -28,9 +28,7 @@
     var a = e.target.closest('[data-event]');
     if (!a) return;
     track(a.getAttribute('data-event'), {
-      location: a.getAttribute('data-location') || '',
-      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
-      page: location.pathname
+      location: a.getAttribute('data-location') || ''
     });
   });
 
@@ -42,6 +40,10 @@
       var open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('is-open', !open);
+    });
+    nav.addEventListener('click', function () {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) {
@@ -55,12 +57,16 @@
   var lastTrigger = null;
   function openChooser(trigger) {
     if (!chooser) return;
+    if (nav && toggle) {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
     lastTrigger = trigger;
     chooser.hidden = false;
     document.body.style.overflow = 'hidden';
     var first = chooser.querySelector('.chooser-option');
     if (first) first.focus();
-    track('open_booking_choice', { page: location.pathname });
+    track('open_booking_choice');
   }
   function closeChooser() {
     if (!chooser || chooser.hidden) return;
@@ -83,26 +89,13 @@
     });
   }
 
-  /* ---------- Sticky mobilknap: vises først når hero-knapperne er ude af syne ---------- */
-  var sticky = document.querySelector('.sticky-book');
-  var anchor = document.querySelector('[data-sticky-anchor]');
-  if (sticky) {
-    if (anchor && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        sticky.classList.toggle('is-visible', !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0);
-      }).observe(anchor);
-    } else {
-      sticky.classList.add('is-visible');
-    }
-  }
-
   /* ---------- Kontaktformular ---------- */
   var form = document.querySelector('[data-contact-form]');
   if (form) {
     var params = new URLSearchParams(location.search);
     var emne = params.get('emne');
     var sel = form.querySelector('#emne');
-    if (emne && sel && sel.querySelector('option[value="' + emne + '"]')) sel.value = emne;
+    if (emne && sel && Array.from(sel.options).some(function (option) { return option.value === emne; })) sel.value = emne;
     var t = form.querySelector('input[name="t"]');
     if (t) t.value = String(Date.now());
     var fejl = params.get('fejl');
@@ -115,7 +108,7 @@
       form.insertBefore(box, form.firstChild);
     }
     form.addEventListener('submit', function () {
-      track('submit_contact', { topic: sel ? sel.value : '', page: location.pathname });
+      track('submit_contact');
     });
   }
 
@@ -131,7 +124,7 @@
       f.referrerPolicy = 'no-referrer-when-downgrade';
       box.innerHTML = '';
       box.appendChild(f);
-      track('open_map', { page: location.pathname });
+      track('open_map');
     });
   });
 
@@ -144,6 +137,8 @@
     s.async = true;
     document.body.appendChild(s);
   }
+  // Hold emnesiderne fri for tredjepartschat.
+  if (document.querySelector('.reading')) return;
   var tidioTimer = setTimeout(loadTidio, 6000);
   ['scroll', 'pointerdown', 'keydown'].forEach(function (ev) {
     window.addEventListener(ev, function once() {

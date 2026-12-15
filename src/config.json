@@ -78,5 +78,9 @@
     "from": "info@petermalling.dk",
     "responseTime": "inden for én hverdag"
   },
+  "analytics": {
+    "_note": "Umami Cloud (cookiefri statistik). Indsæt website-ID fra cloud.umami.is. Tom streng = ingen statistik.",
+    "umamiWebsiteId": ""
+  },
   "mapEmbedUrl": "https://www.google.com/maps?q=Egeb%C3%A6kvej+98,+2850+N%C3%A6rum&output=embed"
 }

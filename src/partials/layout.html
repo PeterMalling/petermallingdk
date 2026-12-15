@@ -20,7 +20,8 @@
 <script type="application/ld+json">
 %%JSONLD%%
 </script>
-</head>
+{{if analytics.umamiWebsiteId}}<script defer src="https://cloud.umami.is/script.js" data-website-id="{{analytics.umamiWebsiteId}}" data-domains="petermalling.dk"></script>
+{{/if}}</head>
 <body class="%%BODYCLASS%%">
 <a class="skip-link" href="#indhold">Spring til indhold</a>
 

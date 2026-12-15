@@ -14,6 +14,7 @@ Skabelon-syntaks i src/pages/*.html og src/partials/*.html:
   {{intro_link}}                 -> diskret link til gratis afklaringssamtale (med valgfri tekst: {{intro_link:Tekst}})
   {{email_link}} {{phone_link}}  -> kontaktlinks med analytics-event
   {{if session.payment}} ... {{/if}}  -> vises kun hvis feltet ikke er tomt
+  {{ifnot felt}} ... {{/ifnot}}        -> vises kun hvis feltet er tomt
 """
 import hashlib, html, json, re, shutil
 from pathlib import Path
@@ -99,6 +100,15 @@ def render(text):
     while prev != text:
         prev = text
         text = re.sub(r"\{\{if ([\w.]+)\}\}((?:(?!\{\{if ).)*?)\{\{/if\}\}", cond, text, flags=re.S)
+
+    def notcond(m):
+        try:
+            val = get(m.group(1).strip())
+        except KeyError:
+            val = ""
+        return "" if val else m.group(2)
+    # {{ifnot felt}} ... {{/ifnot}} -> vises kun hvis feltet ER tomt
+    text = re.sub(r"\{\{ifnot ([\w.]+)\}\}(.*?)\{\{/ifnot\}\}", notcond, text, flags=re.S)
 
     def tag(m):
         t = m.group(1).strip()

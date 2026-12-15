@@ -37,7 +37,9 @@
     <p>Er du henvist via en sundhedsforsikring eller din arbejdsgiver, får jeg de oplysninger, som forsikringsselskabet sender med henvisningen. Jeg sender kun oplysninger om dit forløb tilbage til forsikringsselskabet, hvis det er nødvendigt for betalingen og aftalt med dig.</p>
 
     <h3>Når du besøger hjemmesiden</h3>
-    <p>Hjemmesiden bruger ikke værktøjer til statistik eller annoncering. Webhotellet registrerer, ligesom alle webservere, tekniske oplysninger som IP-adresse og tidspunkt i sine logfiler af hensyn til drift og sikkerhed. Skrifttyperne ligger på min egen server, så din browser ikke kontakter Google for at hente dem.</p>
+    {{ifnot analytics.umamiWebsiteId}}<p>Hjemmesiden bruger ikke værktøjer til statistik eller annoncering.</p>{{/ifnot}}
+    {{if analytics.umamiWebsiteId}}<p>Til besøgsstatistik bruger jeg Umami Cloud. Umami sætter ingen cookies. Din IP-adresse bruges kun til at finde det omtrentlige land og gemmes ikke, og der indsamles ingen oplysninger, der kan identificere dig. Jeg kan kun se samlede tal: hvor mange der besøger siderne, hvilke sider der læses, hvor de besøgende kommer fra (fx Google), og hvor mange der klikker på bookingknapperne. Jeg kan ikke se, hvem du er, eller om du har booket en tid. Hjemmesiden bruger ikke annonceværktøjer.</p>{{/if}}
+    <p>Webhotellet registrerer, ligesom alle webservere, tekniske oplysninger som IP-adresse og tidspunkt i sine logfiler af hensyn til drift og sikkerhed. Skrifttyperne ligger på min egen server, så din browser ikke kontakter Google for at hente dem.</p>
     <p>Chatten på siden leveres af Tidio. Når chatten indlæses, kan den gemme oplysninger i din browser, så samtalen kan fortsætte, hvis du skifter side. Skriver du i chatten, gemmes beskeden hos Tidio. Skriv derfor ikke følsomme oplysninger om dit helbred i chatten.</p>
     <p>Kortet på kontaktsiden hentes først fra Google Maps, når du klikker på "Vis kort". Derefter kan Google registrere din IP-adresse og sætte cookies efter Googles egne regler.</p>
 
@@ -59,6 +61,7 @@
       <li>Mit regnskabsprogram – bogføring af betalinger</li>
       <li>Min e-mailudbyder – e-mails, du sender til mig</li>
       <li>Tidio – chatten på hjemmesiden</li>
+      {{if analytics.umamiWebsiteId}}<li>Umami – anonym besøgsstatistik uden cookies</li>{{/if}}
       <li>Google – kortet på kontaktsiden, hvis du vælger at vise det</li>
       <li>Mit webhotel – drift af hjemmesiden</li>
     </ul>

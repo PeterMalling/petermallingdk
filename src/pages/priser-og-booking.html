@@ -1,6 +1,6 @@
 <!--meta {
   "title": "Priser & booking – online psykolog og psykolog i Gl. Holte | Peter Malling",
-  "description": "En psykologsamtale hos Peter Malling varer 50 minutter og koster 1.200 kr. – online eller på Egebækgård i Gl. Holte. Læs om tilskud og afbud, og book selv en tid."
+  "description": "En psykologsamtale hos Peter Malling varer {{session.minutes}} minutter og koster {{session.price}} – online eller på Egebækgård i Gl. Holte. Læs om tilskud og afbud, og book selv en tid."
 } -->
 
 <section class="page-hero">
@@ -30,10 +30,10 @@
       </div>
       <div class="price-cta" id="book-tid">
         <h3>Book en samtale</h3>
-        <p>Vælg, hvor du vil mødes. Du vælger selv tidspunkt i bookingkalenderen.</p>
+        <p>{{session.minutes}} minutter · {{session.price}}</p>
         <div class="btn-row">
           {{cta:online}}
-          {{cta:clinic::light}}
+          {{cta:clinic}}
         </div>
         <p class="small-note" style="margin-top:1rem">{{site.venue}}, {{site.street}}, {{site.postalCode}} {{site.city}}</p>
       </div>
@@ -45,7 +45,7 @@
   <div class="wrap">
     <span class="section-label">Tilskud</span>
     <h2 id="tilskud">Hvem betaler?</h2>
-    <p class="lead">Mange betaler mindre i praksis, fordi en sundhedsforsikring, pensionskasse eller Sygeforsikringen Danmark dækker en del – eller det hele.</p>
+    <p class="lead">Du kan booke direkte som selvbetaler. Hvis du vil bruge en forsikring, så undersøg dækningen før samtalen.</p>
     <div class="fin-cards">
       <div class="fin-card">
         <h3>Du betaler selv</h3>
@@ -53,7 +53,7 @@
       </div>
       <div class="fin-card">
         <h3>Sygeforsikringen Danmark</h3>
-        <p>Sygeforsikringen Danmark giver et tilskud på 300 kr. per session. Du søger tilskuddet efterfølgende direkte hos Sygeforsikringen.</p>
+        <p>Er du medlem af Sygeforsikringen »danmark«, kan du under visse betingelser få tilskud til psykologsamtaler. Ved behandling uden offentligt tilskud kræver »danmark«, at psykologen indberetter elektronisk. <a href="https://www.sygeforsikring.dk/tilskud/psykologhjaelp">Se betingelser og satser hos »danmark«</a>.</p>
       </div>
       <div class="fin-card">
         <h3>Forsikring</h3>
@@ -85,7 +85,7 @@
     <span class="section-label">I tvivl?</span>
     <h2 id="afklaring-title">Gratis forsamtale</h2>
     <p>Kontakt mig for en {{intro.minutes}} minutters telefonsamtale, hvor vi kan tage et første kig på din situation og drøfte, hvordan vi kan arbejde sammen.</p>
-    <p>Skriv kort, hvad det drejer sig om, og hvornår jeg kan ringe til dig. Så vender jeg tilbage{{if contact.responseTime}} {{contact.responseTime}}{{/if}}. Ingen forpligtelse.</p>
+    <p>Skriv, hvordan og hvornår jeg bedst kan kontakte dig. Så vender jeg tilbage{{if contact.responseTime}} {{contact.responseTime}}{{/if}}. Ingen forpligtelse.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="{{booking.intro.url}}" data-event="click_free_intro">Kontakt mig</a>
     </div>

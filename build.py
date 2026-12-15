@@ -25,13 +25,22 @@ CFG = json.loads((SRC / "config.json").read_text(encoding="utf-8"))
 
 # slug -> (fil, nav-label). Sider med nav-label None vises ikke i hovedmenuen.
 PAGES = [
-    ("", "index.html", "Forside"),
-    ("det-hjaelper-jeg-med/", "det-hjaelper-jeg-med.html", "Det hjælper jeg med"),
+    ("", "index.html", None),
+    ("det-hjaelper-jeg-med/", "det-hjaelper-jeg-med.html", "Psykologhjælp"),
     ("om-mig/", "om-mig.html", "Om mig"),
-    ("online-psykolog/", "online-psykolog.html", "Online samtaler"),
-    ("gl-holte/", "gl-holte.html", "Samtaler på Egebækgård"),
-    ("priser-og-booking/", "priser-og-booking.html", "Priser & booking"),
+    ("online-psykolog/", "online-psykolog.html", "Online"),
+    ("gl-holte/", "gl-holte.html", "Psykolog i Gl. Holte"),
+    ("priser-og-booking/", "priser-og-booking.html", "Priser"),
     ("kontakt/", "kontakt.html", "Kontakt"),
+    ("tankemylder/", "tankemylder.html", None),
+    ("stress/", "stress.html", None),
+    ("arbejdsrelateret-stress/", "arbejdsrelateret-stress.html", None),
+    ("ledercoaching/", "ledercoaching.html", None),
+    ("angst/", "angst.html", None),
+    ("livskrise/", "livskrise.html", None),
+    ("metakognitiv-terapi/", "metakognitiv-terapi.html", None),
+    ("narrativ-terapi/", "narrativ-terapi.html", None),
+    ("foerste-samtale/", "foerste-samtale.html", None),
     ("kontakt/tak/", "kontakt-tak.html", None),
     ("privatlivspolitik/", "privatlivspolitik.html", None),
 ]
@@ -115,7 +124,7 @@ def jsonld(page_url, page_title, page_desc):
     s = CFG["site"]
     base = s["url"].rstrip("/")
     biz = {
-        "@type": "MedicalBusiness",
+        "@type": ["LocalBusiness", "MedicalBusiness"],
         "@id": base + "/#praksis",
         "name": f'Psykolog {s["name"]}',
         "description": "Autoriseret psykolog med samtaler for voksne online på video og i samtalerummet på Egebækgård i Gl. Holte.",
@@ -183,9 +192,11 @@ def build():
         m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", raw, re.S)
         meta = json.loads(m.group(1))
         body = raw[m.end():]
-        # Mobilens sticky "Book tid" vises først, når sidens første bookingknapper er scrollet ud af syne
-        if "data-sticky-anchor" not in body:
-            body = body.replace('<div class="btn-row">', '<div class="btn-row" data-sticky-anchor>', 1)
+        for partial in ("topics", "booking", "price"):
+            token = "{{partial:" + partial + "}}"
+            if token in body:
+                body = body.replace(token, (SRC / "partials" / (partial + ".html")).read_text(encoding="utf-8").strip())
+        meta["description"] = render(meta["description"])
         url = f"{base}/{slug}"
         nav = []
         for s2, _, label in PAGES:
@@ -193,6 +204,8 @@ def build():
                 continue
             cur = ' aria-current="page"' if s2 == slug else ""
             nav.append(f'<li><a href="/{s2}"{cur}>{esc(label)}</a></li>')
+            if s2 == "det-hjaelper-jeg-med/":
+                nav.append('<li><a href="/det-hjaelper-jeg-med/#tilgang">Min tilgang</a></li>')
         out = layout
         out = out.replace("%%TITLE%%", esc(meta["title"]))
         out = out.replace("%%DESC%%", esc(meta["description"]))
@@ -205,6 +218,8 @@ def build():
         out = out.replace("%%ROBOTS%%", f'<meta name="robots" content="{esc(robots)}">' if robots else "")
         out = out.replace("%%CONTENT%%", body)
         out = render(out)
+        if "{{" in out or "%%" in out:
+            raise ValueError(f"Uafsluttet skabelon i {fname}")
         dest = DIST / slug / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out, encoding="utf-8")

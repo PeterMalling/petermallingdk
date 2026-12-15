@@ -1,0 +1,33 @@
+# Genereret af build.py – ret i src/server/htaccess
+
+ErrorDocument 404 /404/index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Gamle adresser fra tidligere versioner af hjemmesiden
+RewriteRule ^erhvervspsykologi(\.html)?/?$ /om-mig/ [R=301,L]
+RewriteRule ^(erhverv|organisationer|virksomheder)(\.html)?/?$ /om-mig/ [R=301,L]
+RewriteRule ^(klinik|klinik-gl-holte|klinikken|psykolog-gl-holte|psykolog-i-gl-holte|find-vej)(\.html)?/?$ /gl-holte/ [R=301,L]
+RewriteRule ^(priser|pris|priser-booking|booking|book|book-tid)(\.html)?/?$ /priser-og-booking/ [R=301,L]
+RewriteRule ^(temaer|ydelser|behandling|det-hjaelper-jeg-med-|stress-angst-og-livskriser|saadan-arbejder-jeg|metoder|tilgang)(\.html)?/?$ /det-hjaelper-jeg-med/ [R=301,L]
+RewriteRule ^(online|online-samtaler|videosamtaler|online-terapi)(\.html)?/?$ /online-psykolog/ [R=301,L]
+RewriteRule ^(om|om-peter|om-peter-malling)(\.html)?/?$ /om-mig/ [R=301,L]
+RewriteRule ^(kontakt-mig)(\.html)?/?$ /kontakt/ [R=301,L]
+RewriteRule ^(privatliv|persondatapolitik|cookies|cookiepolitik)(\.html)?/?$ /privatlivspolitik/ [R=301,L]
+
+# Gamle .html-adresser -> ny mappe, hvis den findes (fx /om-mig.html -> /om-mig/)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^([a-z0-9-]+)\.html$ /$1/ [R=301,L]
+
+# Gamle WordPress-adresser
+RewriteRule ^(wp-admin|wp-login\.php|wp-content|feed)(/.*)?$ / [R=301,L]
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php74” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php74 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

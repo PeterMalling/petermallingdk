@@ -44,6 +44,7 @@ PAGES = [
     ("foerste-samtale/", "foerste-samtale.html", None),
     ("kontakt/tak/", "kontakt-tak.html", None),
     ("privatlivspolitik/", "privatlivspolitik.html", None),
+    ("404/", "404.html", None),
 ]
 
 
@@ -253,6 +254,7 @@ def build():
     sm += [f"  <url><loc>{u}</loc></url>" for u in urls]
     sm.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+    (DIST / ".htaccess").write_text((SRC / "server" / "htaccess").read_text(encoding="utf-8"), encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print("skrev sitemap.xml og robots.txt")
 
